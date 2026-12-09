@@ -4,3 +4,5 @@ env:
     valueFrom: sql-warehouse
   - name: PROZORRO_MODEL
     valueFrom: chat-model
+  - name: PROZORRO_FALLBACK_MODELS
+    valueFrom: fallback-model

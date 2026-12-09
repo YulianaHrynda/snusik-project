@@ -29,13 +29,13 @@ def run_case(agent, case):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default=MODEL)
-    parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--only")
     args = parser.parse_args()
     cases = json.loads((HERE / "questions.json").read_text())
     if args.only:
         cases = [c for c in cases if c["id"] in args.only.split(",")]
-    agent = Agent(model=args.model)
+    agent = Agent(model=args.model, min_interval=1.5)
     with ThreadPoolExecutor(args.workers) as pool:
         results = list(pool.map(lambda c: run_case(agent, c), cases))
     suffix = "_partial" if args.only else ""

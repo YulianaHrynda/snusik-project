@@ -1,4 +1,5 @@
 import logging
+import os
 from dataclasses import asdict
 from functools import lru_cache
 from pathlib import Path
@@ -26,7 +27,7 @@ class Question(BaseModel):
 
 @lru_cache(maxsize=1)
 def agent():
-    return Agent()
+    return Agent(fallbacks=[m for m in os.getenv("PROZORRO_FALLBACK_MODELS", "").split(",") if m])
 
 
 @app.get("/")

@@ -1,0 +1,243 @@
+{
+ "documents": 1000,
+ "queries": 100,
+ "results": [
+  {
+   "setup": "bm25 / title",
+   "recall_at_1": 0.1,
+   "recall_at_10": 0.21,
+   "mrr_at_10": 0.126,
+   "same_category_at_10": 0.122,
+   "recall_at_10_ukrainian": 0.36,
+   "recall_at_10_english": 0.06
+  },
+  {
+   "setup": "e5 / title",
+   "recall_at_1": 0.12,
+   "recall_at_10": 0.4,
+   "mrr_at_10": 0.199,
+   "same_category_at_10": 0.218,
+   "recall_at_10_ukrainian": 0.54,
+   "recall_at_10_english": 0.26
+  },
+  {
+   "setup": "e5 + bm25 / title",
+   "recall_at_1": 0.12,
+   "recall_at_10": 0.38,
+   "mrr_at_10": 0.192,
+   "same_category_at_10": 0.217,
+   "recall_at_10_ukrainian": 0.54,
+   "recall_at_10_english": 0.22
+  },
+  {
+   "setup": "qwen3 / title",
+   "recall_at_1": 0.12,
+   "recall_at_10": 0.36,
+   "mrr_at_10": 0.193,
+   "same_category_at_10": 0.222,
+   "recall_at_10_ukrainian": 0.54,
+   "recall_at_10_english": 0.18
+  },
+  {
+   "setup": "qwen3 + bm25 / title",
+   "recall_at_1": 0.16,
+   "recall_at_10": 0.35,
+   "mrr_at_10": 0.215,
+   "same_category_at_10": 0.218,
+   "recall_at_10_ukrainian": 0.5,
+   "recall_at_10_english": 0.2
+  },
+  {
+   "setup": "bm25 / title_cpv",
+   "recall_at_1": 0.14,
+   "recall_at_10": 0.28,
+   "mrr_at_10": 0.175,
+   "same_category_at_10": 0.146,
+   "recall_at_10_ukrainian": 0.5,
+   "recall_at_10_english": 0.06
+  },
+  {
+   "setup": "e5 / title_cpv",
+   "recall_at_1": 0.2,
+   "recall_at_10": 0.46,
+   "mrr_at_10": 0.278,
+   "same_category_at_10": 0.275,
+   "recall_at_10_ukrainian": 0.66,
+   "recall_at_10_english": 0.26
+  },
+  {
+   "setup": "e5 + bm25 / title_cpv",
+   "recall_at_1": 0.17,
+   "recall_at_10": 0.46,
+   "mrr_at_10": 0.253,
+   "same_category_at_10": 0.259,
+   "recall_at_10_ukrainian": 0.66,
+   "recall_at_10_english": 0.26
+  },
+  {
+   "setup": "qwen3 / title_cpv",
+   "recall_at_1": 0.22,
+   "recall_at_10": 0.55,
+   "mrr_at_10": 0.323,
+   "same_category_at_10": 0.335,
+   "recall_at_10_ukrainian": 0.64,
+   "recall_at_10_english": 0.46
+  },
+  {
+   "setup": "qwen3 + bm25 / title_cpv",
+   "recall_at_1": 0.18,
+   "recall_at_10": 0.56,
+   "mrr_at_10": 0.287,
+   "same_category_at_10": 0.317,
+   "recall_at_10_ukrainian": 0.68,
+   "recall_at_10_english": 0.44
+  },
+  {
+   "setup": "bm25 / title_cpv_items",
+   "recall_at_1": 0.13,
+   "recall_at_10": 0.25,
+   "mrr_at_10": 0.169,
+   "same_category_at_10": 0.142,
+   "recall_at_10_ukrainian": 0.44,
+   "recall_at_10_english": 0.06
+  },
+  {
+   "setup": "e5 / title_cpv_items",
+   "recall_at_1": 0.19,
+   "recall_at_10": 0.47,
+   "mrr_at_10": 0.273,
+   "same_category_at_10": 0.281,
+   "recall_at_10_ukrainian": 0.54,
+   "recall_at_10_english": 0.4
+  },
+  {
+   "setup": "e5 + bm25 / title_cpv_items",
+   "recall_at_1": 0.16,
+   "recall_at_10": 0.51,
+   "mrr_at_10": 0.255,
+   "same_category_at_10": 0.285,
+   "recall_at_10_ukrainian": 0.64,
+   "recall_at_10_english": 0.38
+  },
+  {
+   "setup": "qwen3 / title_cpv_items",
+   "recall_at_1": 0.28,
+   "recall_at_10": 0.59,
+   "mrr_at_10": 0.369,
+   "same_category_at_10": 0.323,
+   "recall_at_10_ukrainian": 0.64,
+   "recall_at_10_english": 0.54
+  },
+  {
+   "setup": "qwen3 + bm25 / title_cpv_items",
+   "recall_at_1": 0.22,
+   "recall_at_10": 0.61,
+   "mrr_at_10": 0.328,
+   "same_category_at_10": 0.307,
+   "recall_at_10_ukrainian": 0.68,
+   "recall_at_10_english": 0.54
+  }
+ ],
+ "query_examples": [
+  {
+   "id": "65e6e0cbda4b4c98938b61b5f4790e49",
+   "language": "Ukrainian",
+   "query": "М'ясні продукти для громадського харчування"
+  },
+  {
+   "id": "db7ddd212bd946258a6ae7e18f94f8a7",
+   "language": "English",
+   "query": "Building material supply in bulk packaging"
+  },
+  {
+   "id": "acb846755fae4657aafc61871dd6e740",
+   "language": "Ukrainian",
+   "query": "Технічне обслуговування автомобільної техніки"
+  },
+  {
+   "id": "16d4e9124f5b4cc880f7fb043dceb2ed",
+   "language": "English",
+   "query": "Electric power supply services needed"
+  },
+  {
+   "id": "773d44b1c770498db98a8f51ec7dd60e",
+   "language": "Ukrainian",
+   "query": "Закупівля цукру для державних потреб"
+  },
+  {
+   "id": "ab3638505d6640be82c27925026614c6",
+   "language": "English",
+   "query": "Seal and alloy housing components"
+  },
+  {
+   "id": "0b28cb6e5d6a441cb50904afa4e00fb8",
+   "language": "Ukrainian",
+   "query": "Електрифікація свердловин за допомогою сонячної енергії"
+  },
+  {
+   "id": "df560cee8a1c48fd86f6d742eeb0feab",
+   "language": "English",
+   "query": "Power grid upgrade services in Ukraine"
+  },
+  {
+   "id": "9c635c7548c047bdae9ec2c676cd01b8",
+   "language": "Ukrainian",
+   "query": "Паливні матеріали для транспорту"
+  },
+  {
+   "id": "7ec3b15b701944a99506cb6f5b7a0d73",
+   "language": "English",
+   "query": "Surgical instrument storage containers"
+  },
+  {
+   "id": "1675f4972e6a4f49bfb6deb180cedb23",
+   "language": "Ukrainian",
+   "query": "Водопостачання реконструкція магістральних трубопроводів"
+  },
+  {
+   "id": "0226cd1b5670471f96ba8ce5df11e083",
+   "language": "English",
+   "query": "Administrative building renovation services needed"
+  },
+  {
+   "id": "2f9e6f69de05455dacab9d704c40943a",
+   "language": "Ukrainian",
+   "query": "Ліки та фармацевтичні препарати для медичних закладів"
+  },
+  {
+   "id": "aa207b7e16044be09e1e6ca835cf27f5",
+   "language": "English",
+   "query": "High grade rock salt purchase"
+  },
+  {
+   "id": "d9637e8ff7c0432b9b144fae3d3f7617",
+   "language": "Ukrainian",
+   "query": "Прилади для аналізу спектрів світла"
+  },
+  {
+   "id": "0556a414380d4b798a156acbe22d51e3",
+   "language": "English",
+   "query": "Large trash bag procurement opportunities"
+  },
+  {
+   "id": "920fba7c2d9b4e269a7867c35b9758fe",
+   "language": "Ukrainian",
+   "query": "Теплова енергія для офісних будівель міста"
+  },
+  {
+   "id": "f3cdb8640d114c51857e01c2058b7423",
+   "language": "English",
+   "query": "Blood sample collection tubes"
+  },
+  {
+   "id": "c137ad6d1952498194aa9c8a76e7b582",
+   "language": "Ukrainian",
+   "query": "Дизельні електростанції для промислового використання"
+  },
+  {
+   "id": "b5e34af9094a44579f1576c6421fc22a",
+   "language": "English",
+   "query": "Road maintenance and repair services"
+  }
+ ]
+}

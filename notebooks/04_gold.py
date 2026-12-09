@@ -92,20 +92,11 @@ FROM {silver}.items WHERE cpv_code IS NOT NULL GROUP BY cpv_code
 # COMMAND ----------
 
 spark.sql(f"""
-CREATE TABLE IF NOT EXISTS {gold}.search_docs (
-  tender_id STRING NOT NULL, tender_code STRING, title STRING, buyer_name STRING, cpv_code STRING, cpv_name STRING,
-  cpv_division STRING, created_year INT, expected_value_uah DOUBLE, url STRING, content STRING
-) TBLPROPERTIES (delta.enableChangeDataFeed = true)
-""")
-spark.sql(f"""
-MERGE INTO {gold}.search_docs d
-USING (
-  SELECT tender_id, tender_code, title, buyer_name, cpv_code, cpv_name, cpv_division, created_year,
-         CAST(expected_value_uah AS DOUBLE) AS expected_value_uah, url,
-         left(concat_ws('\\n', title, cpv_name, left(items_text, 700), left(description, 500)), 1800) AS content
+CREATE OR REPLACE TABLE {gold}.search_docs AS
+SELECT *, md5(concat_ws('|', content, created_year, expected_value_uah)) AS content_hash FROM (
+  SELECT tender_id, tender_code, title, buyer_name, cpv_code, cpv_name, created_year,
+         CAST(expected_value_uah AS DOUBLE) AS expected_value_uah,
+         concat_ws('\\n', left(title, 300), cpv_name) AS content
   FROM {gold}.tenders_lviv WHERE title IS NOT NULL
-) s ON d.tender_id = s.tender_id
-WHEN MATCHED AND (d.content <> s.content OR NOT d.expected_value_uah <=> s.expected_value_uah) THEN UPDATE SET *
-WHEN NOT MATCHED THEN INSERT *
-WHEN NOT MATCHED BY SOURCE THEN DELETE
+)
 """)

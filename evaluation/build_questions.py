@@ -33,6 +33,10 @@ add("national_count", "uk", "Скільки тендерів створено в
 add("national_count", "en", "How many price quotation (priceQuotation) tenders were created in Chernihiv oblast in 2025?", f"SELECT count(*) FROM {UA} WHERE region = 'Чернігівська область' AND method_type = 'priceQuotation' AND created_year = 2025")
 add("national_ranking", "uk", "У якій області (без м. Києва та невказаних регіонів) найбільша кількість різних замовників у 2026 році?", f"SELECT region FROM {UA} WHERE created_year = 2026 AND region NOT IN ('Не вказано', 'м. Київ') GROUP BY region ORDER BY count(DISTINCT buyer_id) DESC LIMIT 1", "region")
 
+for year in (2025, 2026):
+    add("table_choice", "uk", f"Скільки тендерів створено у Львівській області у {year} році за типами процедур? Вкажи також загальну кількість.", f"SELECT count(*) FROM {UA} WHERE region = 'Львівська область' AND created_year = {year}")
+add("table_choice", "en", "What percentage of all tenders created in Lviv oblast in 2025 were direct contract reports (reporting)? Give two decimals.", f"SELECT round(100 * avg(CASE WHEN method_type = 'reporting' THEN 1 ELSE 0 END), 2) FROM {UA} WHERE region = 'Львівська область' AND created_year = 2025")
+
 CATEGORIES = [("ремонту та будівництва доріг (CPV 45233)", "45233"), ("лікарських засобів (CPV 336)", "336"), ("палива (CPV 091)", "091"), ("продуктів харчування (CPV 15)", "15"), ("IT-послуг (CPV 72)", "72"), ("електричної енергії (CPV 0931)", "0931")]
 for (label, code), year in zip(CATEGORIES, (2026, 2025, 2026, 2025, 2026, 2025)):
     add("lviv_category", "uk", f"Скільки тендерів щодо {label} створили замовники Львівської області у {year} році, без звітів про прямі договори?", f"SELECT count(*) FROM {LV} WHERE cpv_code LIKE '{code}%' AND created_year = {year}")
