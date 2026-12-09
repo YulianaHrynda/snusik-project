@@ -11,7 +11,7 @@ Area owners were drawn at random. An owner is responsible for reviewing the area
 
 ## Order of work
 
-1. Crawl the national feed from January 2024.
+1. Crawl the national feed from January 2025.
 2. Crawl full documents for all competitive tenders of Lviv oblast buyers.
 3. Build bronze, silver and gold tables and run quality checks.
 4. Embed tender texts and build the vector index.
@@ -23,3 +23,4 @@ Area owners were drawn at random. An owner is responsible for reviewing the area
 
 - The OCP Data Registry does not offer a bulk download for Prozorro and recommends the API, so the historical backfill uses the API change feed.
 - The feed has buyers, lots and contract values but no suppliers, item categories or titles. Those exist only in full documents, which are rate limited. We therefore load the feed for the whole country and full documents for one oblast.
+- The window is 2025 and 2026 instead of three years, because full documents arrive at about 8 per second.

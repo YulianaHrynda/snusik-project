@@ -10,42 +10,46 @@ def add(group, language, question, sql=None, kind="values", **extra):
 
 
 REGIONS = [("Одеській", "Одеська"), ("Харківській", "Харківська"), ("Полтавській", "Полтавська"), ("Волинській", "Волинська"), ("Закарпатській", "Закарпатська")]
-for (locative, name), year in zip(REGIONS, (2024, 2025, 2026, 2025, 2024)):
+for (locative, name), year in zip(REGIONS, (2026, 2025, 2026, 2025, 2026)):
     add("national_count", "uk", f"Скільки тендерів оголосили замовники в {locative} області у {year} році?", f"SELECT count(*) FROM {UA} WHERE region = '{name} область' AND created_year = {year}")
-for year in (2024, 2025, 2026):
+for year in (2025, 2026):
     add("national_count", "en", f"How many tenders were created in Ukraine in {year}?", f"SELECT count(*) FROM {UA} WHERE created_year = {year}")
     add("national_count", "en", f"How many open above-threshold tenders (aboveThreshold) were created in Ukraine in {year}?", f"SELECT count(*) FROM {UA} WHERE created_year = {year} AND method_type = 'aboveThreshold'")
 add("national_count", "uk", "Скільки тендерів було скасовано в місті Києві у 2025 році?", f"SELECT count(*) FROM {UA} WHERE region = 'м. Київ' AND created_year = 2025 AND status = 'cancelled'")
 add("national_count", "uk", "Скільки різних замовників створили тендери у Вінницькій області у 2025 році?", f"SELECT count(DISTINCT buyer_id) FROM {UA} WHERE region = 'Вінницька область' AND created_year = 2025")
 add("national_count", "en", "How many tenders were created in Ukraine in March 2026?", f"SELECT count(*) FROM {UA} WHERE created_date BETWEEN '2026-03-01' AND '2026-03-31'")
 
-for year in (2024, 2025, 2026):
+for year in (2025, 2026):
     add("national_money", "en", f"What was the total value of signed contracts for tenders created in {year} in Lviv oblast, all procedures?", f"SELECT sum(contract_value_uah) FROM {UA} WHERE region = 'Львівська область' AND created_year = {year} AND NOT is_value_suspect")
 add("national_money", "uk", "Яка загальна сума підписаних контрактів у Сумській області за тендерами 2025 року?", f"SELECT sum(contract_value_uah) FROM {UA} WHERE region = 'Сумська область' AND created_year = 2025 AND NOT is_value_suspect")
 add("national_money", "uk", "Яка сума контрактів за звітами про договір без відкритих торгів (reporting) в Україні за тендерами 2025 року?", f"SELECT sum(contract_value_uah) FROM {UA} WHERE method_type = 'reporting' AND created_year = 2025 AND NOT is_value_suspect")
 
-for year in (2024, 2025, 2026):
+for year in (2025, 2026):
     add("national_ranking", "en", f"Which known region created the most tenders in {year}?", f"SELECT region FROM {UA} WHERE created_year = {year} AND region <> 'Не вказано' GROUP BY region ORDER BY count(*) DESC LIMIT 1", "region")
 add("national_ranking", "uk", "Назви три області (або м. Київ) з найбільшою сумою підписаних контрактів за тендерами 2025 року. Записи без вказаного регіону не враховуй.", f"SELECT region FROM {UA} WHERE created_year = 2025 AND region <> 'Не вказано' AND NOT is_value_suspect GROUP BY region ORDER BY sum(contract_value_uah) DESC LIMIT 3", "region")
 add("national_ranking", "en", "Which buyer in Ukraine created the most tenders in 2025? Give the name and buyer id.", f"SELECT buyer_id FROM {UA} WHERE created_year = 2025 AND buyer_id IS NOT NULL GROUP BY buyer_id ORDER BY count(*) DESC LIMIT 1", "ids")
 
+add("national_count", "uk", "Скільки тендерів створено в Україні у другому кварталі 2025 року?", f"SELECT count(*) FROM {UA} WHERE created_date BETWEEN '2025-04-01' AND '2025-06-30'")
+add("national_count", "en", "How many price quotation (priceQuotation) tenders were created in Chernihiv oblast in 2025?", f"SELECT count(*) FROM {UA} WHERE region = 'Чернігівська область' AND method_type = 'priceQuotation' AND created_year = 2025")
+add("national_ranking", "uk", "У якій області (без м. Києва та невказаних регіонів) найбільша кількість різних замовників у 2026 році?", f"SELECT region FROM {UA} WHERE created_year = 2026 AND region NOT IN ('Не вказано', 'м. Київ') GROUP BY region ORDER BY count(DISTINCT buyer_id) DESC LIMIT 1", "region")
+
 CATEGORIES = [("ремонту та будівництва доріг (CPV 45233)", "45233"), ("лікарських засобів (CPV 336)", "336"), ("палива (CPV 091)", "091"), ("продуктів харчування (CPV 15)", "15"), ("IT-послуг (CPV 72)", "72"), ("електричної енергії (CPV 0931)", "0931")]
-for (label, code), year in zip(CATEGORIES, (2024, 2025, 2026, 2025, 2026, 2024)):
+for (label, code), year in zip(CATEGORIES, (2026, 2025, 2026, 2025, 2026, 2025)):
     add("lviv_category", "uk", f"Скільки тендерів щодо {label} створили замовники Львівської області у {year} році, без звітів про прямі договори?", f"SELECT count(*) FROM {LV} WHERE cpv_code LIKE '{code}%' AND created_year = {year}")
-for category, year in (("works", 2025), ("services", 2026), ("goods", 2024)):
+for category, year in (("works", 2025), ("services", 2026), ("goods", 2025)):
     add("lviv_category", "en", f"How many Lviv oblast tenders in the category '{category}' were created in {year}, excluding direct contract reports?", f"SELECT count(*) FROM {LV} WHERE category = '{category}' AND created_year = {year}")
 
 SUPPLIERS = [("roadworks (CPV 45233)", "45233"), ("medicines (CPV 336)", "336"), ("food (CPV division 15)", "15"), ("fuel (CPV 091)", "091"), ("construction (CPV division 45)", "45"), ("vehicle repair (CPV 501)", "501")]
-for (label, code), year in zip(SUPPLIERS, (2025, 2025, 2026, 2024, 2026, 2025)):
+for (label, code), year in zip(SUPPLIERS, (2025, 2025, 2026, 2026, 2026, 2025)):
     add("lviv_supplier", "en", f"Which supplier has the highest total contract value for {label} in Lviv oblast tenders created in {year}? Give the supplier id.", f"SELECT supplier_id FROM {WIN} WHERE cpv_code LIKE '{code}%' AND created_year = {year} GROUP BY supplier_id ORDER BY sum(contract_value_uah) DESC LIMIT 1", "ids")
-for year in (2024, 2025, 2026):
+for year in (2025, 2026):
     add("lviv_supplier", "uk", f"Хто виграв найбільше контрактів за кількістю у Львівській області за тендерами {year} року? Вкажи код постачальника.", f"SELECT supplier_id FROM {WIN} WHERE created_year = {year} GROUP BY supplier_id ORDER BY count(*) DESC LIMIT 1", "ids")
 add("lviv_supplier", "uk", "Скільки різних постачальників отримали контракти у Львівській області за тендерами 2025 року?", f"SELECT count(DISTINCT supplier_id) FROM {WIN} WHERE created_year = 2025")
 
 add("lviv_competition", "en", "For completed open above-threshold tenders (aboveThreshold) of Lviv oblast created in 2025, what is the average number of active bids?", f"SELECT avg(active_bids) FROM {LV} WHERE method_type = 'aboveThreshold' AND status = 'complete' AND created_year = 2025")
 add("lviv_competition", "en", "How many completed aboveThreshold tenders in Lviv oblast created in 2025 had exactly one active bid?", f"SELECT count(*) FROM {LV} WHERE method_type = 'aboveThreshold' AND status = 'complete' AND created_year = 2025 AND active_bids = 1")
 add("lviv_competition", "uk", "Який тендер Львівської області, створений у 2025 році, має найбільшу очікувану вартість? Вкажи код тендера.", f"SELECT tender_code FROM {LV} WHERE created_year = 2025 ORDER BY expected_value_uah DESC NULLS LAST LIMIT 1", "ids")
-add("lviv_competition", "uk", "Скільки тендерів Львівської області 2024 року мають статус unsuccessful (без звітів про прямі договори)?", f"SELECT count(*) FROM {LV} WHERE created_year = 2024 AND status = 'unsuccessful'")
+add("lviv_competition", "uk", "Скільки тендерів Львівської області 2025 року мають статус unsuccessful (без звітів про прямі договори)?", f"SELECT count(*) FROM {LV} WHERE created_year = 2025 AND status = 'unsuccessful'")
 
 TOPICS = [
     ("Знайди тендери про укриття у школах", ["укритт", "сховищ", "захисн"]),

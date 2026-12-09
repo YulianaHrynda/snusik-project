@@ -30,7 +30,7 @@ SELECT t.tender_id, t.tender_code,
        s.contract_value_uah,
        coalesce(s.max_contract_amount > 10000000000, false) AS is_value_suspect
 FROM {silver}.tenders t LEFT JOIN signed s USING (tender_id)
-WHERE t.created_at >= '2023-12-31T22:00:00Z'
+WHERE t.created_at >= '2024-12-31T22:00:00Z'
 """)
 
 # COMMAND ----------
@@ -57,7 +57,7 @@ SELECT t.tender_id, t.tender_code,
        coalesce(size(filter(t.bids, b -> b.status = 'active')), 0) AS active_bids,
        concat('https://prozorro.gov.ua/tender/', t.tender_code) AS url
 FROM {silver}.tender_details t LEFT JOIN main_item i USING (tender_id)
-WHERE t.created_at >= '2023-12-31T22:00:00Z'
+WHERE t.created_at >= '2024-12-31T22:00:00Z'
 """)
 
 # COMMAND ----------
