@@ -28,7 +28,7 @@ SELECT t.tender_id, t.tender_code,
        t.buyer_id, t.buyer_name, t.buyer_kind, t.region,
        coalesce(s.contract_count, 0) AS contract_count,
        s.contract_value_uah,
-       coalesce(s.max_contract_amount > 10000000000, false) AS is_value_suspect
+       coalesce(s.max_contract_amount > 10000000000, false) AS is_very_large
 FROM {silver}.tenders t LEFT JOIN signed s USING (tender_id)
 WHERE t.created_at >= '2024-12-31T22:00:00Z'
 """)

@@ -20,13 +20,13 @@ add("national_count", "uk", "Скільки різних замовників с
 add("national_count", "en", "How many tenders were created in Ukraine in March 2026?", f"SELECT count(*) FROM {UA} WHERE created_date BETWEEN '2026-03-01' AND '2026-03-31'")
 
 for year in (2025, 2026):
-    add("national_money", "en", f"What was the total value of signed contracts for tenders created in {year} in Lviv oblast, all procedures?", f"SELECT sum(contract_value_uah) FROM {UA} WHERE region = 'Львівська область' AND created_year = {year} AND NOT is_value_suspect")
-add("national_money", "uk", "Яка загальна сума підписаних контрактів у Сумській області за тендерами 2025 року?", f"SELECT sum(contract_value_uah) FROM {UA} WHERE region = 'Сумська область' AND created_year = 2025 AND NOT is_value_suspect")
-add("national_money", "uk", "Яка сума контрактів за звітами про договір без відкритих торгів (reporting) в Україні за тендерами 2025 року?", f"SELECT sum(contract_value_uah) FROM {UA} WHERE method_type = 'reporting' AND created_year = 2025 AND NOT is_value_suspect")
+    add("national_money", "en", f"What was the total value of signed contracts for tenders created in {year} in Lviv oblast, all procedures?", f"SELECT sum(contract_value_uah) FROM {UA} WHERE region = 'Львівська область' AND created_year = {year}")
+add("national_money", "uk", "Яка загальна сума підписаних контрактів у Сумській області за тендерами 2025 року?", f"SELECT sum(contract_value_uah) FROM {UA} WHERE region = 'Сумська область' AND created_year = 2025")
+add("national_money", "uk", "Яка сума контрактів за звітами про договір без відкритих торгів (reporting) в Україні за тендерами 2025 року?", f"SELECT sum(contract_value_uah) FROM {UA} WHERE method_type = 'reporting' AND created_year = 2025")
 
 for year in (2025, 2026):
     add("national_ranking", "en", f"Which known region created the most tenders in {year}?", f"SELECT region FROM {UA} WHERE created_year = {year} AND region <> 'Не вказано' GROUP BY region ORDER BY count(*) DESC LIMIT 1", "region")
-add("national_ranking", "uk", "Назви три області (або м. Київ) з найбільшою сумою підписаних контрактів за тендерами 2025 року. Записи без вказаного регіону не враховуй.", f"SELECT region FROM {UA} WHERE created_year = 2025 AND region <> 'Не вказано' AND NOT is_value_suspect GROUP BY region ORDER BY sum(contract_value_uah) DESC LIMIT 3", "region")
+add("national_ranking", "uk", "Назви три області (або м. Київ) з найбільшою сумою підписаних контрактів за тендерами 2025 року. Записи без вказаного регіону не враховуй.", f"SELECT region FROM {UA} WHERE created_year = 2025 AND region <> 'Не вказано' GROUP BY region ORDER BY sum(contract_value_uah) DESC LIMIT 3", "region")
 add("national_ranking", "en", "Which buyer in Ukraine created the most tenders in 2025? Give the name and buyer id.", f"SELECT buyer_id FROM {UA} WHERE created_year = 2025 AND buyer_id IS NOT NULL GROUP BY buyer_id ORDER BY count(*) DESC LIMIT 1", "ids")
 
 add("national_count", "uk", "Скільки тендерів створено в Україні у другому кварталі 2025 року?", f"SELECT count(*) FROM {UA} WHERE created_date BETWEEN '2025-04-01' AND '2025-06-30'")

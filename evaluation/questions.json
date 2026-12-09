@@ -101,7 +101,7 @@
     "language": "en",
     "question": "What was the total value of signed contracts for tenders created in 2025 in Lviv oblast, all procedures?",
     "kind": "values",
-    "sql": "SELECT sum(contract_value_uah) FROM {g}.tenders_ua WHERE region = 'Львівська область' AND created_year = 2025 AND NOT is_value_suspect"
+    "sql": "SELECT sum(contract_value_uah) FROM {g}.tenders_ua WHERE region = 'Львівська область' AND created_year = 2025"
   },
   {
     "id": "q14",
@@ -109,7 +109,7 @@
     "language": "en",
     "question": "What was the total value of signed contracts for tenders created in 2026 in Lviv oblast, all procedures?",
     "kind": "values",
-    "sql": "SELECT sum(contract_value_uah) FROM {g}.tenders_ua WHERE region = 'Львівська область' AND created_year = 2026 AND NOT is_value_suspect"
+    "sql": "SELECT sum(contract_value_uah) FROM {g}.tenders_ua WHERE region = 'Львівська область' AND created_year = 2026"
   },
   {
     "id": "q15",
@@ -117,7 +117,7 @@
     "language": "uk",
     "question": "Яка загальна сума підписаних контрактів у Сумській області за тендерами 2025 року?",
     "kind": "values",
-    "sql": "SELECT sum(contract_value_uah) FROM {g}.tenders_ua WHERE region = 'Сумська область' AND created_year = 2025 AND NOT is_value_suspect"
+    "sql": "SELECT sum(contract_value_uah) FROM {g}.tenders_ua WHERE region = 'Сумська область' AND created_year = 2025"
   },
   {
     "id": "q16",
@@ -125,7 +125,7 @@
     "language": "uk",
     "question": "Яка сума контрактів за звітами про договір без відкритих торгів (reporting) в Україні за тендерами 2025 року?",
     "kind": "values",
-    "sql": "SELECT sum(contract_value_uah) FROM {g}.tenders_ua WHERE method_type = 'reporting' AND created_year = 2025 AND NOT is_value_suspect"
+    "sql": "SELECT sum(contract_value_uah) FROM {g}.tenders_ua WHERE method_type = 'reporting' AND created_year = 2025"
   },
   {
     "id": "q17",
@@ -149,7 +149,7 @@
     "language": "uk",
     "question": "Назви три області (або м. Київ) з найбільшою сумою підписаних контрактів за тендерами 2025 року. Записи без вказаного регіону не враховуй.",
     "kind": "region",
-    "sql": "SELECT region FROM {g}.tenders_ua WHERE created_year = 2025 AND region <> 'Не вказано' AND NOT is_value_suspect GROUP BY region ORDER BY sum(contract_value_uah) DESC LIMIT 3"
+    "sql": "SELECT region FROM {g}.tenders_ua WHERE created_year = 2025 AND region <> 'Не вказано' GROUP BY region ORDER BY sum(contract_value_uah) DESC LIMIT 3"
   },
   {
     "id": "q20",
