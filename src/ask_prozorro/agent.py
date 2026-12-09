@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import time
 from dataclasses import dataclass, field
 
@@ -12,6 +13,7 @@ CATALOG = os.getenv("PROZORRO_CATALOG", "workspace")
 SCHEMA = os.getenv("PROZORRO_SCHEMA", "prozorro_gold")
 MODEL = os.getenv("PROZORRO_MODEL", "databricks-gpt-oss-120b")
 MAX_STEPS = 8
+TENDER_CODE = re.compile(r"UA-\d{4}-\d{2}-\d{2}-\d{6}-[a-z]")
 TABLES = {"tenders_ua", "tenders_lviv", "wins_lviv", "cpv"}
 
 SYSTEM_PROMPT = """You answer questions about Ukrainian public procurement (Prozorro) using tools. Reply in the language of the question, briefly, with numbers formatted for reading and money in UAH.
@@ -30,6 +32,8 @@ Rules:
 - Data covers tenders created from 2025-01-01. Say so when asked about earlier years instead of reporting zero.
 - Interpret "in year Y" as created_year = Y unless the question is about when a contract was awarded.
 - Group suppliers by supplier_id and buyers by buyer_id; show any_value or max of the name.
+- Leave out region 'Не вказано' when ranking regions, and mention that tenders without a region are excluded.
+- When you aggregate tenders_lviv or wins_lviv, add the column slice(collect_set(tender_code), 1, 3) AS sample_tenders so the user can open examples. Do not print that column in the answer.
 - Exclude is_value_suspect rows when summing money in tenders_ua.
 - Use search_tenders only for finding tenders on a topic. Never count or rank from search results.
 - Supplier, category and title questions are answerable only for Lviv oblast and without direct contract reports. If asked about another region, say so and do not substitute Lviv data.
@@ -103,6 +107,8 @@ class Agent:
             record = dict(zip(columns, row))
             if record.get("tender_code"):
                 self.add_source(answer, record["tender_code"], record.get("title"))
+            for code in TENDER_CODE.findall(record.get("sample_tenders") or ""):
+                self.add_source(answer, code, record.get("supplier_name") or record.get("buyer_name"))
         return {"columns": columns, "rows": rows}
 
     def search_tenders(self, text, answer, year=None, limit=8):
@@ -153,7 +159,7 @@ class Agent:
     def ask(self, question, history=()):
         answer = Answer()
         started = time.time()
-        messages = [{"role": "system", "content": SYSTEM_PROMPT}, *history, {"role": "user", "content": question}]
+        messages = [{"role": "system", "content": SYSTEM_PROMPT}, *history, {"role": "user", "content": f"{question}\n\n(Answer in {language_of(question)}.)"}]
         for step in range(1, MAX_STEPS + 1):
             answer.steps = step
             message = self.chat(messages)["choices"][0]["message"]
@@ -169,6 +175,12 @@ class Agent:
             answer.text = "I could not finish this question. Try making it more specific."
         answer.seconds = round(time.time() - started, 1)
         return answer
+
+
+def language_of(text):
+    cyrillic = len(re.findall(r"[а-яіїєґ]", text.lower()))
+    latin = len(re.findall(r"[a-z]", text.lower()))
+    return "Ukrainian" if cyrillic >= latin else "English"
 
 
 def flatten(content):

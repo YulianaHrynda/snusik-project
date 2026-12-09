@@ -13,3 +13,7 @@ resources:
           serving_endpoint:
             name: databricks-gpt-oss-120b
             permission: CAN_QUERY
+        - name: embedding-model
+          serving_endpoint:
+            name: databricks-qwen3-embedding-0-6b
+            permission: CAN_QUERY
