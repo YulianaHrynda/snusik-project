@@ -1,0 +1,18 @@
+bundle:
+  name: ask_prozorro
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    default: workspace
+  prefix:
+    default: prozorro
+  region_prefix:
+    default: львівськ
+
+targets:
+  dev:
+    default: true
+    mode: development
