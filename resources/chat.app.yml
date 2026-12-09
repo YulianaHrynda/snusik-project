@@ -1,0 +1,15 @@
+resources:
+  apps:
+    ask_prozorro:
+      name: ${var.app_name}
+      description: Chat agent over Ukrainian public procurement data
+      source_code_path: ../src
+      resources:
+        - name: sql-warehouse
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+        - name: chat-model
+          serving_endpoint:
+            name: databricks-gpt-oss-120b
+            permission: CAN_QUERY

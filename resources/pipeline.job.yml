@@ -42,3 +42,8 @@ resources:
             - task_key: gold
           notebook_task:
             notebook_path: ../notebooks/05_quality.py
+        - task_key: index
+          depends_on:
+            - task_key: quality
+          notebook_task:
+            notebook_path: ../notebooks/06_index.py

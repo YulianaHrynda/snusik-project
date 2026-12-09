@@ -11,6 +11,11 @@ variables:
     default: prozorro
   region_prefix:
     default: львівськ
+  app_name:
+    default: prozorro-${workspace.current_user.domain_friendly_name}
+  warehouse_id:
+    lookup:
+      warehouse: Serverless Starter Warehouse
 
 targets:
   dev:
