@@ -1,0 +1,28 @@
+# Area owners from docs/plan.md. Later rules override earlier ones.
+
+# 4. Agent, chat app and documentation (default for everything else)
+*                               @YulianaHrynda
+
+# 1. Ingestion and bronze
+/notebooks/01_ingest.py         @Trix1331
+/notebooks/02_bronze.py         @Trix1331
+/src/ask_prozorro/client.py     @Trix1331
+/src/ask_prozorro/feed.py       @Trix1331
+/src/ask_prozorro/details.py    @Trix1331
+/scripts/crawl_details.sh       @Trix1331
+/scripts/upload_landing.py      @Trix1331
+/tests/test_ingestion.py        @Trix1331
+
+# 2. Silver, gold and data quality
+/notebooks/03_silver.py         @ostapmn
+/notebooks/04_gold.py           @ostapmn
+/notebooks/05_quality.py        @ostapmn
+/resources/pipeline.job.yml     @ostapmn
+
+# 3. Search index and evaluation
+/notebooks/06_index.py          @Scorpion1355
+/src/ask_prozorro/embedding.py  @Scorpion1355
+/scripts/embed_backfill.py      @Scorpion1355
+/evaluation/                    @Scorpion1355
+/tests/test_retrieval.py        @Scorpion1355
+/tests/test_grading.py          @Scorpion1355

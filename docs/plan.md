@@ -6,7 +6,7 @@ Area owners were drawn at random. An owner is responsible for reviewing the area
 |---|------|-------|--------|
 | 1 | Ingestion and bronze | Mykhailo (Trix1331) | National feed crawl, detail crawl, raw Delta tables |
 | 2 | Silver, gold and data quality | Ostap (ostapmn) | Clean typed tables, marts, quality checks, scheduled job |
-| 3 | Search index and evaluation | Yulian (Scopion1355) | Embeddings, retrieval comparison, 60+ question test set |
+| 3 | Search index and evaluation | Yulian (Scorpion1355) | Embeddings, retrieval comparison, 60+ question test set |
 | 4 | Agent, chat app and documentation | Yuliana (YulianaHrynda) | Tool-calling agent, chat UI, report and slides |
 
 ## Order of work
