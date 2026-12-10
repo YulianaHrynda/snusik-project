@@ -4,14 +4,22 @@ A chat agent that answers questions about Ukrainian public procurement in Ukrain
 
 UCU Big Data final project, Track 2 (AI Agent). Team Snusik: Yuliana Hrynda, Ostap Mnykh, Yulian Zaiats, Mykhailo Brytan.
 
+## Submission documentation
+
+- [Executive summary](docs/executive-summary.md)
+- [Technical architecture](docs/technical-architecture.md)
+- [Analysis and Track 2 evaluation report](docs/analysis-report.md)
+- [Data product guide](docs/data-product-guide.md)
+- [References and data sources](docs/references.md)
+
 ## What it covers
 
 | Data | Scope | Questions it can answer |
 |---|---|---|
-| National | 7.45 million tenders created in Ukraine since 1 January 2025 | Counts, buyers, regions, procedures, contract values |
-| Detailed | 75,200 tenders of Lviv oblast buyers, without direct contract reports | Suppliers, categories (CPV), bids, topic search |
+| National | Approximately 7.45 million tenders created in Ukraine from 1 January 2025 in the project snapshot | Counts, buyers, regions, procedures, contract values |
+| Detailed | Approximately 75,200 tenders of Lviv oblast buyers in the project snapshot, excluding direct contract reports | Suppliers, categories (CPV), bids, topic search |
 
-The agent says so when a question falls outside this scope.
+The app header shows the counts and creation dates in the connected workspace. The agent explains when a question falls outside its coverage.
 
 ## How it works
 
@@ -39,7 +47,7 @@ Prozorro API
 | Agent | `src/ask_prozorro/agent.py` | Two tools: `run_sql` and `search_tenders` |
 | App | `src/app.py`, `src/static/index.html` | FastAPI chat on Databricks Apps |
 
-Model-written SQL runs only if it is a single `SELECT` over the four allowed tables (`src/ask_prozorro/guard.py`). The app's service principal can only read the gold schema.
+The SQL tool checks that model-written SQL is a single read query and restricts table access to `tenders_ua`, `tenders_lviv`, `wins_lviv`, and `cpv`. The app grant script provides read access to the gold schema and model volume.
 
 ### Data decisions
 
@@ -51,45 +59,53 @@ Model-written SQL runs only if it is a single `SELECT` over the four allowed tab
 
 ## Run it
 
-Requirements: Python 3.12, Databricks CLI and a workspace with serverless compute and Vector Search.
+Use Python 3.12, the Databricks CLI, and a workspace with Unity Catalog, serverless compute, Databricks Apps, AI Search (Vector Search), and access to the serving endpoints in [the app configuration](resources/chat.app.yml). The commands below use Bash and the bundle defaults of catalog `workspace` and prefix `prozorro`. The bundle looks up a warehouse named `Serverless Starter Warehouse`. If your workspace uses another warehouse, pass `--var "warehouse_id=<warehouse-id>"` to the bundle commands.
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements-dev.txt
-PYTHONPATH=src .venv/bin/pytest tests
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+export PYTHONPATH=src PYTHONUTF8=1
+python -m pytest tests
 
-databricks auth login --host https://<workspace>
+databricks auth login --host "https://<workspace>" --profile ask-prozorro
+export DATABRICKS_CONFIG_PROFILE=ask-prozorro
 databricks vector-search-endpoints create-endpoint ask-prozorro STANDARD
+databricks bundle validate
 databricks bundle deploy
 ```
 
-Load the history once. Both crawlers skip finished days, so they can be restarted.
+Create the AI Search endpoint once per workspace. If it already exists, reuse it. On Windows, use a Bash environment for the whole setup, or set `$env:PYTHONPATH = 'src'` and `$env:PYTHONUTF8 = '1'` in PowerShell for local Python commands. If Python cannot find the Kyiv timezone on Windows, install `tzdata` in the virtual environment.
+
+Load the history once. The feed dates are Kyiv modification dates and the end boundary is exclusive. The example below requests days through 9 December 2026. Both crawlers skip finished partitions, so they can be restarted.
 
 ```bash
 databricks schemas create prozorro_bronze workspace
 databricks volumes create workspace prozorro_bronze landing MANAGED
-PYTHONPATH=src python3 -m ask_prozorro.feed --start 2025-01-01 --end 2026-12-09 --out data/feed
-./scripts/crawl_details.sh
-.venv/bin/python scripts/upload_landing.py
+python -m ask_prozorro.feed --start 2025-01-01 --end 2026-12-10 --out data/feed
+python -m ask_prozorro.details --feed data/feed --out data/details
+python scripts/upload_landing.py
 ```
 
-Build the tables and index, then start the app. The first index build embeds every text and takes over an hour on serverless compute. `scripts/embed_backfill.py` can compute part of it on a local machine at the same time.
+Reuse the landing schema and volume if they already exist. Build the tables and index, then start the app. The first index build embeds every text and took over an hour on the project’s serverless compute. Run `databricks bundle summary` to find the deployed app name and use the same warehouse ID that the app resource uses.
 
 ```bash
 databricks bundle run ask_prozorro_pipeline --params skip_ingest=true
-.venv/bin/python scripts/grant_app.py <app-name> <warehouse-id>
+python scripts/grant_app.py "<app-name>" "<warehouse-id>"
 databricks bundle run ask_prozorro
 ```
 
-Without `skip_ingest=true` the job also downloads the days since the last load. The daily 05:00 schedule is defined but paused.
+Open the app from Databricks Apps or find its URL with `databricks apps get "<app-name>"`. Without `skip_ingest=true`, the job also downloads completed days after the latest feed partition. The daily 05:00 Europe/Kyiv schedule is defined and paused.
 
 ## Evaluation
 
 ```bash
-export DATABRICKS_WAREHOUSE_ID=<warehouse-id> PYTHONPATH=src
-.venv/bin/python evaluation/run_agent.py
-.venv/bin/python evaluation/run_retrieval.py --documents 1000 --queries 100
+export DATABRICKS_WAREHOUSE_ID="<warehouse-id>"
+python evaluation/run_agent.py
+python evaluation/run_retrieval.py --documents 1000 --queries 100
 ```
+
+Run these commands in the same authenticated shell after the job builds the gold tables and index. The retrieval comparison also needs the Qwen3 Embedding 0.6B and Llama 3.3 70B serving endpoints. Rerunning the same model or sample size can overwrite its result file. See the [analysis report](docs/analysis-report.md#reproducing-the-evaluation) for what the evaluation measures.
 
 ### Agent answers
 
@@ -141,6 +157,8 @@ Full results are in `evaluation/results/`.
 ## Use of AI assistants
 
 The team used Claude Code (Anthropic) as a development tool. We set the topic, goals and scope and directed the work. We used Claude Code to write the code, tests, evaluation set and this README, and to run the pipeline and the evaluation.
+
+OpenAI Codex helped prepare the final submission documentation from the repository and the team's saved evaluation results.
 
 Inside the product, the agent uses hosted open-weight models. Llama 3.3 70B generated the search requests for the retrieval comparison.
 
