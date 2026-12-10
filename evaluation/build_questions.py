@@ -81,5 +81,19 @@ REFUSALS = [
 for language, question in REFUSALS:
     add("refusal", language, question, kind="refusal")
 
+add("natural", "uk", "Хто найбільше заробив на ремонтах доріг на Львівщині торік? Дай код ЄДРПОУ.", f"SELECT supplier_id FROM {WIN} WHERE is_roadwork AND created_year = 2025 GROUP BY supplier_id ORDER BY sum(contract_value_uah) DESC LIMIT 1", "ids")
+add("natural", "en", "How much did Lviv oblast buyers spend on medicines through tenders announced last year?", f"SELECT sum(contract_value_uah) FROM {WIN} WHERE cpv_code LIKE '336%' AND created_year = 2025")
+add("natural", "uk", "Який замовник на Львівщині найбільше витратив на будівництво цього року? Дай його код.", f"SELECT buyer_id FROM {WIN} WHERE cpv_division = '45' AND created_year = 2026 GROUP BY buyer_id ORDER BY sum(contract_value_uah) DESC LIMIT 1", "ids")
+add("natural", "en", "In which month of 2025 were the most tenders announced in Ukraine, and how many?", f"SELECT count(*) AS n FROM {UA} WHERE created_year = 2025 GROUP BY month(created_date) ORDER BY n DESC LIMIT 1")
+add("natural", "uk", "На скільки більше чи менше тендерів оголосила Харківщина у першому півріччі 2026 порівняно з першим півріччям 2025?", f"SELECT abs(count_if(created_year = 2026) - count_if(created_year = 2025)) FROM {UA} WHERE region = 'Харківська область' AND month(created_date) <= 6")
+add("natural", "en", "How many suppliers, wherever they are based, landed more than 50 contracts from Lviv oblast tenders announced in 2025?", f"SELECT count(*) FROM (SELECT supplier_id FROM {WIN} WHERE created_year = 2025 GROUP BY supplier_id HAVING count(*) > 50)")
+add("natural", "uk", "Скільки коштував найдорожчий контракт на харчі на Львівщині за тендерами цього року?", f"SELECT max(contract_value_uah) FROM {WIN} WHERE cpv_division = '15' AND created_year = 2026")
+add("natural", "en", "What share of open tenders above the threshold in Ukraine announced in 2025 ended up unsuccessful? Give a percentage with two decimals.", f"SELECT round(100 * avg(CASE WHEN status = 'unsuccessful' THEN 1 ELSE 0 END), 2) FROM {UA} WHERE method_type = 'aboveThreshold' AND created_year = 2025")
+add("natural", "uk", "Скільки замовників з Буковини щось закуповували у 2026 році?", f"SELECT count(DISTINCT buyer_id) FROM {UA} WHERE region = 'Чернівецька область' AND created_year = 2026")
+add("natural", "en", "Which company won the most electricity supply contracts in Lviv oblast from 2026 tenders? Include its id.", f"SELECT supplier_id FROM {WIN} WHERE cpv_code LIKE '0931%' AND created_year = 2026 GROUP BY supplier_id ORDER BY count(*) DESC LIMIT 1", "ids")
+
+add("roadworks", "uk", "Які постачальники виграли найбільше контрактів на ремонт доріг у Львівській області у 2025 році? Вкажи код лідера.", f"SELECT supplier_id FROM {WIN} WHERE is_roadwork AND created_year = 2025 GROUP BY supplier_id ORDER BY count(*) DESC LIMIT 1", "ids")
+add("roadworks", "en", "How many road repair tenders did Lviv oblast buyers announce in 2025?", f"SELECT count(*) FROM {LV} WHERE is_roadwork AND created_year = 2025")
+
 Path(__file__).with_name("questions.json").write_text(json.dumps(cases, ensure_ascii=False, indent=2) + "\n")
 print(len(cases))

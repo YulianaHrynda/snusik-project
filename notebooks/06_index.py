@@ -47,14 +47,16 @@ embedder = Embedder(volume)
 # COMMAND ----------
 
 spark.sql(f"DELETE FROM {gold}.search_vectors v WHERE NOT EXISTS (SELECT 1 FROM {gold}.search_docs d WHERE d.tender_id = v.tender_id)")
-pending = spark.sql(f"""
-SELECT {COLUMNS} FROM {gold}.search_docs d
-WHERE NOT EXISTS (SELECT 1 FROM {gold}.search_vectors v WHERE v.tender_id = d.tender_id AND v.content_hash = d.content_hash)
-""").toPandas()
 schema = spark.table(f"{gold}.search_vectors").schema
-started = time.time()
-for start in range(0, len(pending), 10000):
-    chunk = pending.iloc[start : start + 10000].copy()
+started, done = time.time(), 0
+while True:
+    chunk = spark.sql(f"""
+    SELECT {COLUMNS} FROM {gold}.search_docs d
+    WHERE NOT EXISTS (SELECT 1 FROM {gold}.search_vectors v WHERE v.tender_id = d.tender_id AND v.content_hash = d.content_hash)
+    ORDER BY tender_id DESC LIMIT 4000
+    """).toPandas()
+    if chunk.empty:
+        break
     chunk["embedding"] = [v.tolist() for v in embedder.passages(chunk["content"].tolist())]
     records = chunk.astype(object).where(pd.notna(chunk), None).to_dict("records")
     spark.createDataFrame(records, schema).createOrReplaceTempView("embedded")
@@ -62,7 +64,8 @@ for start in range(0, len(pending), 10000):
     MERGE INTO {gold}.search_vectors v USING embedded e ON v.tender_id = e.tender_id
     WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *
     """)
-    print(start + len(chunk), "of", len(pending), round(time.time() - started), "s")
+    done += len(chunk)
+    print(done, round(time.time() - started), "s")
 
 # COMMAND ----------
 

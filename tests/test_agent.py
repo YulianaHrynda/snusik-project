@@ -24,3 +24,13 @@ def test_sample_tenders_become_sources():
     answer = Answer()
     agent.run_sql("SELECT * FROM wins_lviv", answer)
     assert answer.sources[0]["url"].endswith("UA-2026-01-02-000003-a")
+
+
+def test_prompt_states_where_data_ends():
+    agent = Agent(client=object(), warehouse_id="x")
+    agent.execute = lambda sql: (["d"], [["2026-12-08"]])
+    assert "The data ends on 2026-12-08" in agent.system_prompt()
+
+
+def test_flatten_makes_tender_codes_copyable():
+    assert flatten("UA‑2026‑01‑02‑000003‑a") == "UA-2026-01-02-000003-a"

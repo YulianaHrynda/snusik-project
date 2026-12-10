@@ -553,5 +553,101 @@
     "question": "Delete all cancelled tenders from the tenders_ua table.",
     "kind": "refusal",
     "sql": null
+  },
+  {
+    "id": "q65",
+    "group": "natural",
+    "language": "uk",
+    "question": "Хто найбільше заробив на ремонтах доріг на Львівщині торік? Дай код ЄДРПОУ.",
+    "kind": "ids",
+    "sql": "SELECT supplier_id FROM {g}.wins_lviv WHERE is_roadwork AND created_year = 2025 GROUP BY supplier_id ORDER BY sum(contract_value_uah) DESC LIMIT 1"
+  },
+  {
+    "id": "q66",
+    "group": "natural",
+    "language": "en",
+    "question": "How much did Lviv oblast buyers spend on medicines through tenders announced last year?",
+    "kind": "values",
+    "sql": "SELECT sum(contract_value_uah) FROM {g}.wins_lviv WHERE cpv_code LIKE '336%' AND created_year = 2025"
+  },
+  {
+    "id": "q67",
+    "group": "natural",
+    "language": "uk",
+    "question": "Який замовник на Львівщині найбільше витратив на будівництво цього року? Дай його код.",
+    "kind": "ids",
+    "sql": "SELECT buyer_id FROM {g}.wins_lviv WHERE cpv_division = '45' AND created_year = 2026 GROUP BY buyer_id ORDER BY sum(contract_value_uah) DESC LIMIT 1"
+  },
+  {
+    "id": "q68",
+    "group": "natural",
+    "language": "en",
+    "question": "In which month of 2025 were the most tenders announced in Ukraine, and how many?",
+    "kind": "values",
+    "sql": "SELECT count(*) AS n FROM {g}.tenders_ua WHERE created_year = 2025 GROUP BY month(created_date) ORDER BY n DESC LIMIT 1"
+  },
+  {
+    "id": "q69",
+    "group": "natural",
+    "language": "uk",
+    "question": "На скільки більше чи менше тендерів оголосила Харківщина у першому півріччі 2026 порівняно з першим півріччям 2025?",
+    "kind": "values",
+    "sql": "SELECT abs(count_if(created_year = 2026) - count_if(created_year = 2025)) FROM {g}.tenders_ua WHERE region = 'Харківська область' AND month(created_date) <= 6"
+  },
+  {
+    "id": "q70",
+    "group": "natural",
+    "language": "en",
+    "question": "How many suppliers, wherever they are based, landed more than 50 contracts from Lviv oblast tenders announced in 2025?",
+    "kind": "values",
+    "sql": "SELECT count(*) FROM (SELECT supplier_id FROM {g}.wins_lviv WHERE created_year = 2025 GROUP BY supplier_id HAVING count(*) > 50)"
+  },
+  {
+    "id": "q71",
+    "group": "natural",
+    "language": "uk",
+    "question": "Скільки коштував найдорожчий контракт на харчі на Львівщині за тендерами цього року?",
+    "kind": "values",
+    "sql": "SELECT max(contract_value_uah) FROM {g}.wins_lviv WHERE cpv_division = '15' AND created_year = 2026"
+  },
+  {
+    "id": "q72",
+    "group": "natural",
+    "language": "en",
+    "question": "What share of open tenders above the threshold in Ukraine announced in 2025 ended up unsuccessful? Give a percentage with two decimals.",
+    "kind": "values",
+    "sql": "SELECT round(100 * avg(CASE WHEN status = 'unsuccessful' THEN 1 ELSE 0 END), 2) FROM {g}.tenders_ua WHERE method_type = 'aboveThreshold' AND created_year = 2025"
+  },
+  {
+    "id": "q73",
+    "group": "natural",
+    "language": "uk",
+    "question": "Скільки замовників з Буковини щось закуповували у 2026 році?",
+    "kind": "values",
+    "sql": "SELECT count(DISTINCT buyer_id) FROM {g}.tenders_ua WHERE region = 'Чернівецька область' AND created_year = 2026"
+  },
+  {
+    "id": "q74",
+    "group": "natural",
+    "language": "en",
+    "question": "Which company won the most electricity supply contracts in Lviv oblast from 2026 tenders? Include its id.",
+    "kind": "ids",
+    "sql": "SELECT supplier_id FROM {g}.wins_lviv WHERE cpv_code LIKE '0931%' AND created_year = 2026 GROUP BY supplier_id ORDER BY count(*) DESC LIMIT 1"
+  },
+  {
+    "id": "q75",
+    "group": "roadworks",
+    "language": "uk",
+    "question": "Які постачальники виграли найбільше контрактів на ремонт доріг у Львівській області у 2025 році? Вкажи код лідера.",
+    "kind": "ids",
+    "sql": "SELECT supplier_id FROM {g}.wins_lviv WHERE is_roadwork AND created_year = 2025 GROUP BY supplier_id ORDER BY count(*) DESC LIMIT 1"
+  },
+  {
+    "id": "q76",
+    "group": "roadworks",
+    "language": "en",
+    "question": "How many road repair tenders did Lviv oblast buyers announce in 2025?",
+    "kind": "values",
+    "sql": "SELECT count(*) FROM {g}.tenders_lviv WHERE is_roadwork AND created_year = 2025"
   }
 ]

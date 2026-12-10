@@ -6,6 +6,16 @@ silver, gold = f"{base}_silver", f"{base}_gold"
 KYIV = "from_utc_timestamp({}, 'Europe/Kyiv')"
 SIGNED = "contract_status IN ('active', 'terminated')"
 NOT_COMPETITIVE = "('reporting', 'negotiation', 'negotiation.quick')"
+TITLE_CORE = "regexp_replace(lower(t.title), 'будівництво тру.{0,130}вирівнювання поверхонь', ' ')"
+ROAD_WORD = "(^|[^а-яіїєґ])(дорог|доріг|дорож|тротуар|проїзд|проїзн|автодор|вулично|внутрішньодвор|внутрідвор)"
+ROAD_STREET = "(ремонт|утримання|покриття)( по| на)? (вул|провул)"
+ROAD_WORK = "(ремонт|будівництво|реконструкція|утримання) (дорог|доріг|дорож|тротуар|вул|проїзд|автомобільн)"
+NOT_ROAD = "(водопр|водопост|каналіз|колектор|газопр|газопост|газиф|електро|кабел|трансформат|освітл|тепломер|нагляд|залізнич)"
+IS_ROADWORK = f"""coalesce(
+  i.cpv_code LIKE '45233%'
+  OR (i.cpv_code LIKE '45230%' AND ({TITLE_CORE} RLIKE '{ROAD_WORD}' OR {TITLE_CORE} RLIKE '{ROAD_STREET}') AND NOT {TITLE_CORE} RLIKE '{NOT_ROAD}')
+  OR (i.cpv_code LIKE '45%' AND i.cpv_code NOT LIKE '4523%' AND {TITLE_CORE} RLIKE '{ROAD_WORK}' AND NOT {TITLE_CORE} RLIKE '{NOT_ROAD}'),
+  false)"""
 
 # COMMAND ----------
 
@@ -52,6 +62,7 @@ SELECT t.tender_id, t.tender_code,
        nullif(trim(regexp_replace(t.title, '\\\\s+', ' ')), '') AS title,
        nullif(trim(regexp_replace(t.description, '\\\\s+', ' ')), '') AS description,
        i.items_text, i.item_count, i.cpv_code, i.cpv_name, left(i.cpv_code, 2) AS cpv_division,
+       {IS_ROADWORK} AS is_roadwork,
        t.buyer_id, t.buyer_name,
        CASE WHEN t.value.currency = 'UAH' THEN CAST(t.value.amount AS DECIMAL(20,2)) END AS expected_value_uah,
        coalesce(size(filter(t.bids, b -> b.status = 'active')), 0) AS active_bids,
@@ -67,7 +78,7 @@ CREATE OR REPLACE TABLE {gold}.wins_lviv AS
 WITH names AS (
   SELECT supplier_id, max_by(supplier_name, award_at) AS supplier_name FROM {silver}.awards GROUP BY supplier_id
 )
-SELECT c.contract_id, c.contract_code, t.tender_id, t.tender_code, t.title, t.cpv_code, t.cpv_name, t.cpv_division,
+SELECT c.contract_id, c.contract_code, t.tender_id, t.tender_code, t.title, t.cpv_code, t.cpv_name, t.cpv_division, t.is_roadwork,
        t.buyer_id, t.buyer_name, t.method_type, t.is_competitive, t.created_year,
        to_date({KYIV.format('a.award_at')}) AS award_date,
        year({KYIV.format('a.award_at')}) AS award_year,

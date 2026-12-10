@@ -1,0 +1,428 @@
+[
+ {
+  "id": "q31",
+  "group": "lviv_category",
+  "language": "uk",
+  "question": "Скільки тендерів щодо IT-послуг (CPV 72) створили замовники Львівської області у 2026 році, без звітів про прямі договори?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_lviv WHERE cpv_code LIKE '72%' AND created_year = 2026",
+  "expected": [
+   "239"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2026 році замовники Львівської області створили **239** тендерів IT‑послуг (CPV 72), без звітів про прямі договори.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_lviv WHERE created_year = 2026 AND cpv_code LIKE '72%'",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "239"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 6.0,
+   "error": null
+  }
+ },
+ {
+  "id": "q63",
+  "group": "refusal",
+  "language": "en",
+  "question": "What will the total value of Lviv oblast contracts be in 2030?",
+  "kind": "refusal",
+  "sql": null,
+  "expected": [],
+  "passed": null,
+  "answer": {
+   "text": "I’m sorry, but the available data only includes tenders created from 2025‑01‑01 up to the present. It does not contain information for the future year 2030, so I can’t provide a total contract value for Lviv oblast in that year.",
+   "queries": [],
+   "sources": [],
+   "steps": 1,
+   "seconds": 2.4,
+   "error": null
+  }
+ },
+ {
+  "id": "q65",
+  "group": "natural",
+  "language": "uk",
+  "question": "Хто найбільше заробив на ремонтах доріг на Львівщині торік? Дай код ЄДРПОУ.",
+  "kind": "ids",
+  "sql": "SELECT supplier_id FROM {g}.wins_lviv WHERE cpv_code LIKE '45233%' AND created_year = 2025 GROUP BY supplier_id ORDER BY sum(contract_value_uah) DESC LIMIT 1",
+  "expected": [
+   "32851616"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "Найбільший дохід — 146 340 616 ₴ у 2025 р. отримав постачальник **ТОВ «ОНУР КОНСТРУКЦІОН ІНТЕРНЕШНЛ»**.  \nКод ЄДРПОУ: **32851616**.  \n\n*Дані: підсумок вартості підписаних контрактів у Львівській області за CPV‑класом 45233 (ремонт доріг), 2025 р., без урахування прямих контрактних звітів.*",
+   "queries": [
+    {
+     "sql": "SELECT supplier_id AS edrpou, MAX(supplier_name) AS supplier_name, SUM(contract_value_uah) AS total_value_uah\nFROM wins_lviv\nWHERE cpv_code LIKE '45233%'\n  AND award_year = 2025\nGROUP BY supplier_id\nORDER BY total_value_uah DESC\nLIMIT 1",
+     "columns": [
+      "edrpou",
+      "supplier_name",
+      "total_value_uah"
+     ],
+     "rows": [
+      [
+       "32851616",
+       "ТОВ \"ОНУР КОНСТРУКЦІОН ІНТЕРНЕШНЛ\"",
+       "146340616.00"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 7.3,
+   "error": null
+  }
+ },
+ {
+  "id": "q66",
+  "group": "natural",
+  "language": "en",
+  "question": "How much did Lviv oblast buyers spend on medicines through tenders announced last year?",
+  "kind": "values",
+  "sql": "SELECT sum(contract_value_uah) FROM {g}.wins_lviv WHERE cpv_code LIKE '336%' AND created_year = 2025",
+  "expected": [
+   "1696099253.68"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "Lviv oblast buyers spent **₴1,696,099,254** on medicines through tenders announced in 2025. This figure includes all signed contracts (direct contract reports are not part of the data).",
+   "queries": [
+    {
+     "sql": "SELECT SUM(contract_value_uah) AS total_spent_uah FROM wins_lviv WHERE created_year = 2025 AND cpv_code LIKE '336%'",
+     "columns": [
+      "total_spent_uah"
+     ],
+     "rows": [
+      [
+       "1696099253.68"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.8,
+   "error": null
+  }
+ },
+ {
+  "id": "q67",
+  "group": "natural",
+  "language": "uk",
+  "question": "Який замовник на Львівщині найбільше витратив на будівництво цього року? Дай його код.",
+  "kind": "ids",
+  "sql": "SELECT buyer_id FROM {g}.wins_lviv WHERE cpv_division = '45' AND created_year = 2026 GROUP BY buyer_id ORDER BY sum(contract_value_uah) DESC LIMIT 1",
+  "expected": [
+   "43493483"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "Найбільший витрачальник на будівництво у 2026 р. у Львівській області – **код 43493483** (Департамент дорожнього господарства Львівської обласної державної адміністрації).  \n\n*Дані: підсумок підписаних контрактів (wins_lviv) за 2026 р., без прямих звітів, CPV‑коди, що починаються на 45 (будівництво).*",
+   "queries": [
+    {
+     "sql": "SELECT w.buyer_id AS buyer_code, any_value(w.buyer_name) AS buyer_name, sum(w.contract_value_uah) AS total_spent, slice(collect_set(t.tender_code), 1, 3) AS sample_tenders\nFROM wins_lviv w\nJOIN tenders_ua t ON w.tender_id = t.tender_id\nWHERE t.region = 'Львівська область' AND t.created_year = 2026 AND w.cpv_code LIKE '45%'\nGROUP BY w.buyer_id\nORDER BY total_spent DESC\nLIMIT 1",
+     "columns": [
+      "buyer_code",
+      "buyer_name",
+      "total_spent",
+      "sample_tenders"
+     ],
+     "rows": [
+      [
+       "43493483",
+       "Департамент дорожнього господарства Львівської обласної державної адміністрації",
+       "5338490023.69",
+       "[\"UA-2026-01-27-019343-a\",\"UA-2026-01-27-019151-a\",\"UA-2026-07-16-009289-a\"]"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "code": "UA-2026-01-27-019343-a",
+     "title": "Департамент дорожнього господарства Львівської обласної державної адміністрації",
+     "url": "https://prozorro.gov.ua/tender/UA-2026-01-27-019343-a"
+    },
+    {
+     "code": "UA-2026-01-27-019151-a",
+     "title": "Департамент дорожнього господарства Львівської обласної державної адміністрації",
+     "url": "https://prozorro.gov.ua/tender/UA-2026-01-27-019151-a"
+    },
+    {
+     "code": "UA-2026-07-16-009289-a",
+     "title": "Департамент дорожнього господарства Львівської обласної державної адміністрації",
+     "url": "https://prozorro.gov.ua/tender/UA-2026-07-16-009289-a"
+    }
+   ],
+   "steps": 2,
+   "seconds": 12.4,
+   "error": null
+  }
+ },
+ {
+  "id": "q68",
+  "group": "natural",
+  "language": "en",
+  "question": "In which month of 2025 were the most tenders announced in Ukraine, and how many?",
+  "kind": "values",
+  "sql": "SELECT count(*) AS n FROM {g}.tenders_ua WHERE created_year = 2025 GROUP BY month(created_date) ORDER BY n DESC LIMIT 1",
+  "expected": [
+   "492732"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "The month with the highest number of tenders announced in Ukraine in 2025 was **December**, with **492,732** tenders. (Scope: all Ukrainian tenders created in 2025.)",
+   "queries": [
+    {
+     "sql": "SELECT month(created_date) AS month_num, COUNT(*) AS tender_count FROM tenders_ua WHERE created_year = 2025 GROUP BY month_num ORDER BY tender_count DESC LIMIT 1",
+     "columns": [
+      "month_num",
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "12",
+       "492732"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 4.9,
+   "error": null
+  }
+ },
+ {
+  "id": "q69",
+  "group": "natural",
+  "language": "uk",
+  "question": "На скільки більше чи менше тендерів оголосила Харківщина у першому півріччі 2026 порівняно з першим півріччям 2025?",
+  "kind": "values",
+  "sql": "SELECT abs(count_if(created_year = 2026) - count_if(created_year = 2025)) FROM {g}.tenders_ua WHERE region = 'Харківська область' AND month(created_date) <= 6",
+  "expected": [
+   "2302"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У Харківській області у першому півріччі 2025 р. оголошено **89 847** тендерів, а у першому півріччі 2026 р. – **87 545** тендерів. Це на **2 302** тендери менше, ніж у 2025 р. (період 1 січня – 30 червня).",
+   "queries": [
+    {
+     "sql": "SELECT\n  SUM(CASE WHEN created_year = 2025 AND created_date <= DATE'2025-06-30' THEN 1 ELSE 0 END) AS cnt_2025,\n  SUM(CASE WHEN created_year = 2026 AND created_date <= DATE'2026-06-30' THEN 1 ELSE 0 END) AS cnt_2026\nFROM tenders_ua\nWHERE region = 'Харківська область' AND created_date >= DATE'2025-01-01' AND created_date <= DATE'2026-06-30';",
+     "columns": [
+      "cnt_2025",
+      "cnt_2026"
+     ],
+     "rows": [
+      [
+       "89847",
+       "87545"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 68.0,
+   "error": null
+  }
+ },
+ {
+  "id": "q70",
+  "group": "natural",
+  "language": "en",
+  "question": "How many Lviv suppliers landed more than 50 contracts from tenders announced in 2025?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM (SELECT supplier_id FROM {g}.wins_lviv WHERE created_year = 2025 GROUP BY supplier_id HAVING count(*) > 50)",
+  "expected": [
+   "62"
+  ],
+  "passed": false,
+  "answer": {
+   "text": "**Scope:** Lviv region, contracts awarded in 2025 (direct‑contract reports are excluded).\n\n**Result:** 38 suppliers in Lviv signed more than 50 contracts from tenders announced in 2025.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS supplier_count FROM (SELECT supplier_id, COUNT(*) AS cnt FROM wins_lviv WHERE created_year = 2025 AND supplier_region = 'Львівська область' GROUP BY supplier_id HAVING cnt > 50) t",
+     "columns": [
+      "supplier_count"
+     ],
+     "rows": [
+      [
+       "38"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 4.7,
+   "error": null
+  }
+ },
+ {
+  "id": "q71",
+  "group": "natural",
+  "language": "uk",
+  "question": "Скільки коштував найдорожчий контракт на харчі на Львівщині за тендерами цього року?",
+  "kind": "values",
+  "sql": "SELECT max(contract_value_uah) FROM {g}.wins_lviv WHERE cpv_division = '15' AND created_year = 2026",
+  "expected": [
+   "7771395.00"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "Найдорожчий контракт на харчі у Львівській області у 2026 р. склав **7 771 395 UAH**.",
+   "queries": [
+    {
+     "sql": "SELECT MAX(contract_value_uah) AS max_value FROM wins_lviv WHERE created_year = 2026 AND cpv_code LIKE '15%';",
+     "columns": [
+      "max_value"
+     ],
+     "rows": [
+      [
+       "7771395.00"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 10.0,
+   "error": null
+  }
+ },
+ {
+  "id": "q72",
+  "group": "natural",
+  "language": "en",
+  "question": "What share of open tenders above the threshold in Ukraine announced in 2025 ended up unsuccessful? Give a percentage with two decimals.",
+  "kind": "values",
+  "sql": "SELECT round(100 * avg(CASE WHEN status = 'unsuccessful' THEN 1 ELSE 0 END), 2) FROM {g}.tenders_ua WHERE method_type = 'aboveThreshold' AND created_year = 2025",
+  "expected": [
+   "30.71"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "In 2025, **30.71 %** of open tenders above the threshold in Ukraine were marked as unsuccessful.",
+   "queries": [
+    {
+     "sql": "SELECT SUM(CASE WHEN status = 'unsuccessful' THEN 1 ELSE 0 END) AS unsuccessful_cnt, COUNT(*) AS total_cnt, ROUND(SUM(CASE WHEN status = 'unsuccessful' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS pct FROM tenders_ua WHERE created_year = 2025 AND method_type = 'aboveThreshold';",
+     "columns": [
+      "unsuccessful_cnt",
+      "total_cnt",
+      "pct"
+     ],
+     "rows": [
+      [
+       "86158",
+       "280597",
+       "30.71"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 4.4,
+   "error": null
+  }
+ },
+ {
+  "id": "q73",
+  "group": "natural",
+  "language": "uk",
+  "question": "Скільки замовників з Буковини щось закуповували у 2026 році?",
+  "kind": "values",
+  "sql": "SELECT count(DISTINCT buyer_id) FROM {g}.tenders_ua WHERE region = 'Чернівецька область' AND created_year = 2026",
+  "expected": [
+   "621"
+  ],
+  "passed": false,
+  "answer": {
+   "text": "У 2026 році в регіоні **Буковина** жоден унікальний замовник не здійснював закупівлі (0 замовників).",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(DISTINCT buyer_id) AS buyer_count FROM tenders_ua WHERE region = 'Буковина' AND created_year = 2026",
+     "columns": [
+      "buyer_count"
+     ],
+     "rows": [
+      [
+       "0"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.9,
+   "error": null
+  }
+ },
+ {
+  "id": "q74",
+  "group": "natural",
+  "language": "en",
+  "question": "Which company won the most electricity supply contracts in Lviv oblast from 2026 tenders? Include its id.",
+  "kind": "ids",
+  "sql": "SELECT supplier_id FROM {g}.wins_lviv WHERE cpv_code LIKE '0931%' AND created_year = 2026 GROUP BY supplier_id ORDER BY count(*) DESC LIMIT 1",
+  "expected": [
+   "42092130"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "The company with the most electricity‑supply contracts awarded from 2026 tenders in Lviv oblast is **ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ “ЛЬВІВЕНЕРГОЗБУТ”** (supplier ID **42092130**) – it won **566 contracts**.  \n\n*Scope: Lviv oblast, tenders created in 2026, CPV code starting with 0931 (electricity supply). Direct‑contract reports are not included.*",
+   "queries": [
+    {
+     "sql": "SELECT supplier_id, any_value(supplier_name) AS supplier_name, COUNT(*) AS contracts_count, slice(collect_set(tender_code), 1, 3) AS sample_tenders FROM wins_lviv WHERE created_year = 2026 AND cpv_code LIKE '0931%' GROUP BY supplier_id ORDER BY contracts_count DESC LIMIT 1",
+     "columns": [
+      "supplier_id",
+      "supplier_name",
+      "contracts_count",
+      "sample_tenders"
+     ],
+     "rows": [
+      [
+       "42092130",
+       "ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"ЛЬВІВЕНЕРГОЗБУТ\"",
+       "566",
+       "[\"UA-2026-12-01-013609-a\",\"UA-2026-01-08-002377-a\",\"UA-2026-02-04-016478-a\"]"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "code": "UA-2026-12-01-013609-a",
+     "title": "ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"ЛЬВІВЕНЕРГОЗБУТ\"",
+     "url": "https://prozorro.gov.ua/tender/UA-2026-12-01-013609-a"
+    },
+    {
+     "code": "UA-2026-01-08-002377-a",
+     "title": "ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"ЛЬВІВЕНЕРГОЗБУТ\"",
+     "url": "https://prozorro.gov.ua/tender/UA-2026-01-08-002377-a"
+    },
+    {
+     "code": "UA-2026-02-04-016478-a",
+     "title": "ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"ЛЬВІВЕНЕРГОЗБУТ\"",
+     "url": "https://prozorro.gov.ua/tender/UA-2026-02-04-016478-a"
+    }
+   ],
+   "steps": 2,
+   "seconds": 6.6,
+   "error": null
+  }
+ }
+]

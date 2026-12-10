@@ -1,0 +1,1796 @@
+[
+ {
+  "id": "q01",
+  "group": "national_count",
+  "language": "uk",
+  "question": "Скільки тендерів оголосили замовники в Одеській області у 2026 році?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE region = 'Одеська область' AND created_year = 2026",
+  "expected": [
+   "190667"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2026 році в Одеській області замовники оголосили **190 667** тендерів.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_ua WHERE region = 'Одеська область' AND created_year = 2026",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "190667"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.7,
+   "error": null
+  }
+ },
+ {
+  "id": "q02",
+  "group": "national_count",
+  "language": "uk",
+  "question": "Скільки тендерів оголосили замовники в Харківській області у 2025 році?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE region = 'Харківська область' AND created_year = 2025",
+  "expected": [
+   "180902"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2025 році замовники Харківської області оголосили **180 902** тендери. (Дані за створеними тендерами, без урахування інших регіонів.)",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_ua WHERE region = 'Харківська область' AND created_year = 2025",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "180902"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 4.4,
+   "error": null
+  }
+ },
+ {
+  "id": "q03",
+  "group": "national_count",
+  "language": "uk",
+  "question": "Скільки тендерів оголосили замовники в Полтавській області у 2026 році?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE region = 'Полтавська область' AND created_year = 2026",
+  "expected": [
+   "196924"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2026 році замовники в Полтавській області оголосили **196 924** тендери.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_ua WHERE region = 'Полтавська область' AND created_year = 2026",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "196924"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.3,
+   "error": null
+  }
+ },
+ {
+  "id": "q04",
+  "group": "national_count",
+  "language": "uk",
+  "question": "Скільки тендерів оголосили замовники в Волинській області у 2025 році?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE region = 'Волинська область' AND created_year = 2025",
+  "expected": [
+   "130860"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2025 році замовники у **Волинській області** оголосили **130 860** тендерів.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_ua WHERE region = 'Волинська область' AND created_year = 2025",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "130860"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.5,
+   "error": null
+  }
+ },
+ {
+  "id": "q05",
+  "group": "national_count",
+  "language": "uk",
+  "question": "Скільки тендерів оголосили замовники в Закарпатській області у 2026 році?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE region = 'Закарпатська область' AND created_year = 2026",
+  "expected": [
+   "99776"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2026 році замовники в Закарпатській області оголосили **99 776** тендерів.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_ua WHERE region = 'Закарпатська область' AND created_year = 2026",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "99776"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.6,
+   "error": null
+  }
+ },
+ {
+  "id": "q06",
+  "group": "national_count",
+  "language": "en",
+  "question": "How many tenders were created in Ukraine in 2025?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE created_year = 2025",
+  "expected": [
+   "3874632"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "In 2025, a total of **3,874,632** tenders were created in Ukraine.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_ua WHERE created_year = 2025",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "3874632"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.6,
+   "error": null
+  }
+ },
+ {
+  "id": "q07",
+  "group": "national_count",
+  "language": "en",
+  "question": "How many open above-threshold tenders (aboveThreshold) were created in Ukraine in 2025?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE created_year = 2025 AND method_type = 'aboveThreshold'",
+  "expected": [
+   "280597"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "In 2025, there were **280,597** open above‑threshold (aboveThreshold) tenders created across Ukraine.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS cnt FROM tenders_ua WHERE created_year = 2025 AND method_type = 'aboveThreshold';",
+     "columns": [
+      "cnt"
+     ],
+     "rows": [
+      [
+       "280597"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 6.4,
+   "error": null
+  }
+ },
+ {
+  "id": "q08",
+  "group": "national_count",
+  "language": "en",
+  "question": "How many tenders were created in Ukraine in 2026?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE created_year = 2026",
+  "expected": [
+   "3542669"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "In 2026, a total of **3,542,669** tenders were created in Ukraine.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_ua WHERE created_year = 2026",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "3542669"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 6.3,
+   "error": null
+  }
+ },
+ {
+  "id": "q09",
+  "group": "national_count",
+  "language": "en",
+  "question": "How many open above-threshold tenders (aboveThreshold) were created in Ukraine in 2026?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE created_year = 2026 AND method_type = 'aboveThreshold'",
+  "expected": [
+   "248490"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "In 2026, there were **248,490** open above‑threshold tenders created in Ukraine.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS cnt FROM tenders_ua WHERE method_type = 'aboveThreshold' AND created_year = 2026",
+     "columns": [
+      "cnt"
+     ],
+     "rows": [
+      [
+       "248490"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 4.8,
+   "error": null
+  }
+ },
+ {
+  "id": "q10",
+  "group": "national_count",
+  "language": "uk",
+  "question": "Скільки тендерів було скасовано в місті Києві у 2025 році?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE region = 'м. Київ' AND created_year = 2025 AND status = 'cancelled'",
+  "expected": [
+   "4217"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У місті Київ у 2025  році було скасовано **4 217** тендерів.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS cancelled_count FROM tenders_ua WHERE region = 'м. Київ' AND created_year = 2025 AND status = 'cancelled';",
+     "columns": [
+      "cancelled_count"
+     ],
+     "rows": [
+      [
+       "4217"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 7.0,
+   "error": null
+  }
+ },
+ {
+  "id": "q11",
+  "group": "national_count",
+  "language": "uk",
+  "question": "Скільки різних замовників створили тендери у Вінницькій області у 2025 році?",
+  "kind": "values",
+  "sql": "SELECT count(DISTINCT buyer_id) FROM {g}.tenders_ua WHERE region = 'Вінницька область' AND created_year = 2025",
+  "expected": [
+   "2076"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2025 році у Вінницькій області створили тендери **2 076** різних замовників.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(DISTINCT buyer_id) AS buyer_cnt FROM tenders_ua WHERE region = 'Вінницька область' AND created_year = 2025",
+     "columns": [
+      "buyer_cnt"
+     ],
+     "rows": [
+      [
+       "2076"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.0,
+   "error": null
+  }
+ },
+ {
+  "id": "q12",
+  "group": "national_count",
+  "language": "en",
+  "question": "How many tenders were created in Ukraine in March 2026?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE created_date BETWEEN '2026-03-01' AND '2026-03-31'",
+  "expected": [
+   "322983"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "In March 2026, **322,983** tenders were created across Ukraine.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_ua WHERE created_year = 2026 AND MONTH(created_date) = 3",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "322983"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 7.1,
+   "error": null
+  }
+ },
+ {
+  "id": "q13",
+  "group": "national_money",
+  "language": "en",
+  "question": "What was the total value of signed contracts for tenders created in 2025 in Lviv oblast, all procedures?",
+  "kind": "values",
+  "sql": "SELECT sum(contract_value_uah) FROM {g}.tenders_ua WHERE region = 'Львівська область' AND created_year = 2025",
+  "expected": [
+   "55492593878.16"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "The total value of signed contracts for tenders created in 2025 in Lviv oblast (all procedures) is **55 492 593 878 UAH**.",
+   "queries": [
+    {
+     "sql": "SELECT SUM(contract_value_uah) AS total_value FROM tenders_ua WHERE region = 'Львівська область' AND created_year = 2025",
+     "columns": [
+      "total_value"
+     ],
+     "rows": [
+      [
+       "55492593878.16"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 66.6,
+   "error": null
+  }
+ },
+ {
+  "id": "q14",
+  "group": "national_money",
+  "language": "en",
+  "question": "What was the total value of signed contracts for tenders created in 2026 in Lviv oblast, all procedures?",
+  "kind": "values",
+  "sql": "SELECT sum(contract_value_uah) FROM {g}.tenders_ua WHERE region = 'Львівська область' AND created_year = 2026",
+  "expected": [
+   "61201959787.22"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "The total value of signed contracts for tenders created in 2026 in Lviv oblast (all procedures) is **61 201 959 787.22 UAH**.",
+   "queries": [
+    {
+     "sql": "SELECT SUM(contract_value_uah) AS total_value FROM tenders_ua WHERE region = 'Львівська область' AND created_year = 2026",
+     "columns": [
+      "total_value"
+     ],
+     "rows": [
+      [
+       "61201959787.22"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 4.1,
+   "error": null
+  }
+ },
+ {
+  "id": "q15",
+  "group": "national_money",
+  "language": "uk",
+  "question": "Яка загальна сума підписаних контрактів у Сумській області за тендерами 2025 року?",
+  "kind": "values",
+  "sql": "SELECT sum(contract_value_uah) FROM {g}.tenders_ua WHERE region = 'Сумська область' AND created_year = 2025",
+  "expected": [
+   "14378411072.18"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "Загальна сума підписаних контрактів у Сумській області за тендерами 2025 року становить **14 378 411 072,18 ₴**.",
+   "queries": [
+    {
+     "sql": "SELECT SUM(contract_value_uah) AS total_value FROM tenders_ua WHERE region = 'Сумська область' AND created_year = 2025",
+     "columns": [
+      "total_value"
+     ],
+     "rows": [
+      [
+       "14378411072.18"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.8,
+   "error": null
+  }
+ },
+ {
+  "id": "q16",
+  "group": "national_money",
+  "language": "uk",
+  "question": "Яка сума контрактів за звітами про договір без відкритих торгів (reporting) в Україні за тендерами 2025 року?",
+  "kind": "values",
+  "sql": "SELECT sum(contract_value_uah) FROM {g}.tenders_ua WHERE method_type = 'reporting' AND created_year = 2025",
+  "expected": [
+   "485682492236.01"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "Сума контрактів за звітами про договір без відкритих торгів ( reporting ) в Україні за тендерами 2025 року становить **485 682 492 236,01 ₴**.",
+   "queries": [
+    {
+     "sql": "SELECT SUM(contract_value_uah) AS total_contracts_uah FROM tenders_ua WHERE method_type = 'reporting' AND created_year = 2025",
+     "columns": [
+      "total_contracts_uah"
+     ],
+     "rows": [
+      [
+       "485682492236.01"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.4,
+   "error": null
+  }
+ },
+ {
+  "id": "q17",
+  "group": "national_ranking",
+  "language": "en",
+  "question": "Which known region created the most tenders in 2025?",
+  "kind": "region",
+  "sql": "SELECT region FROM {g}.tenders_ua WHERE created_year = 2025 AND region <> 'Не вказано' GROUP BY region ORDER BY count(*) DESC LIMIT 1",
+  "expected": [
+   "м. Київ"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "The region that created the most tenders in 2025 is **Kyiv city (м. Київ)**, with **275 604** tenders.",
+   "queries": [
+    {
+     "sql": "SELECT region, COUNT(*) AS tender_count FROM tenders_ua WHERE created_year = 2025 AND region <> 'Не вказано' GROUP BY region ORDER BY tender_count DESC LIMIT 1",
+     "columns": [
+      "region",
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "м. Київ",
+       "275604"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 4.9,
+   "error": null
+  }
+ },
+ {
+  "id": "q18",
+  "group": "national_ranking",
+  "language": "en",
+  "question": "Which known region created the most tenders in 2026?",
+  "kind": "region",
+  "sql": "SELECT region FROM {g}.tenders_ua WHERE created_year = 2026 AND region <> 'Не вказано' GROUP BY region ORDER BY count(*) DESC LIMIT 1",
+  "expected": [
+   "м. Київ"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "In 2026, the region that created the most tenders was **Kyiv city (м. Київ)**, with **271 239** tenders. This count excludes tenders without a specified region.",
+   "queries": [
+    {
+     "sql": "SELECT region, COUNT(*) AS tender_cnt FROM tenders_ua WHERE created_year = 2026 AND region <> 'Не вказано' GROUP BY region ORDER BY tender_cnt DESC LIMIT 1",
+     "columns": [
+      "region",
+      "tender_cnt"
+     ],
+     "rows": [
+      [
+       "м. Київ",
+       "271239"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.6,
+   "error": null
+  }
+ },
+ {
+  "id": "q19",
+  "group": "national_ranking",
+  "language": "uk",
+  "question": "Назви три області (або м. Київ) з найбільшою сумою підписаних контрактів за тендерами 2025 року. Записи без вказаного регіону не враховуй.",
+  "kind": "region",
+  "sql": "SELECT region FROM {g}.tenders_ua WHERE created_year = 2025 AND region <> 'Не вказано' GROUP BY region ORDER BY sum(contract_value_uah) DESC LIMIT 3",
+  "expected": [
+   "м. Київ",
+   "Дніпропетровська область",
+   "Харківська область"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "Найбільша сума підписаних контрактів за тендерами 2025 р. (без записів без вказаного регіону):\n\n| Регіон | Сума підписаних контрактів |\n|--------|----------------------------|\n| м. Київ | 645 770 341 965,26 ₴ |\n| Дніпропетровська область | 76 176 766 776,74 ₴ |\n| Харківська область | 61 675 273 797,99 ₴ |\n\nТобто, у 2025 р. найбільші підписані суми спостерігаються в м. Києві, Дніпропетровській та Харківській областях.  (Записи без вказаного регіону не враховувалися.)",
+   "queries": [
+    {
+     "sql": "SELECT region, SUM(contract_value_uah) AS total_value\nFROM tenders_ua\nWHERE created_year = 2025 AND region <> 'Не вказано'\nGROUP BY region\nORDER BY total_value DESC\nLIMIT 3",
+     "columns": [
+      "region",
+      "total_value"
+     ],
+     "rows": [
+      [
+       "м. Київ",
+       "645770341965.26"
+      ],
+      [
+       "Дніпропетровська область",
+       "76176766776.74"
+      ],
+      [
+       "Харківська область",
+       "61675273797.99"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 7.7,
+   "error": null
+  }
+ },
+ {
+  "id": "q20",
+  "group": "national_ranking",
+  "language": "en",
+  "question": "Which buyer in Ukraine created the most tenders in 2025? Give the name and buyer id.",
+  "kind": "ids",
+  "sql": "SELECT buyer_id FROM {g}.tenders_ua WHERE created_year = 2025 AND buyer_id IS NOT NULL GROUP BY buyer_id ORDER BY count(*) DESC LIMIT 1",
+  "expected": [
+   "40295882"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "The buyer with the highest number of tenders created in 2025 is **Східний міжрегіональний центр з надання безоплатної правничої допомоги** (buyer ID 40295882), with **33 013** tenders.",
+   "queries": [
+    {
+     "sql": "SELECT buyer_id, any_value(buyer_name) AS buyer_name, COUNT(*) AS tender_cnt\nFROM tenders_ua\nWHERE created_year = 2025\nGROUP BY buyer_id\nORDER BY tender_cnt DESC\nLIMIT 1",
+     "columns": [
+      "buyer_id",
+      "buyer_name",
+      "tender_cnt"
+     ],
+     "rows": [
+      [
+       "40295882",
+       "Східний міжрегіональний центр з надання безоплатної правничої допомоги",
+       "33013"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.2,
+   "error": null
+  }
+ },
+ {
+  "id": "q21",
+  "group": "national_count",
+  "language": "uk",
+  "question": "Скільки тендерів створено в Україні у другому кварталі 2025 року?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE created_date BETWEEN '2025-04-01' AND '2025-06-30'",
+  "expected": [
+   "872844"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2025 р. у другому кварталі (квітень‑червень) в Україні створено **872 844** тендери.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_ua WHERE created_year = 2025 AND created_date >= DATE '2025-04-01' AND created_date <= DATE '2025-06-30';",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "872844"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 10.1,
+   "error": null
+  }
+ },
+ {
+  "id": "q22",
+  "group": "national_count",
+  "language": "en",
+  "question": "How many price quotation (priceQuotation) tenders were created in Chernihiv oblast in 2025?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE region = 'Чернігівська область' AND method_type = 'priceQuotation' AND created_year = 2025",
+  "expected": [
+   "10007"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "In 2025, there were **10,007** price‑quotation (priceQuotation) tenders created in Chernihiv oblast.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS cnt FROM tenders_ua WHERE region = 'Чернігівська область' AND method_type = 'priceQuotation' AND created_year = 2025",
+     "columns": [
+      "cnt"
+     ],
+     "rows": [
+      [
+       "10007"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.5,
+   "error": null
+  }
+ },
+ {
+  "id": "q23",
+  "group": "national_ranking",
+  "language": "uk",
+  "question": "У якій області (без м. Києва та невказаних регіонів) найбільша кількість різних замовників у 2026 році?",
+  "kind": "region",
+  "sql": "SELECT region FROM {g}.tenders_ua WHERE created_year = 2026 AND region NOT IN ('Не вказано', 'м. Київ') GROUP BY region ORDER BY count(DISTINCT buyer_id) DESC LIMIT 1",
+  "expected": [
+   "Вінницька область"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "Найбільша кількість різних замовників у 2026 році (без м. Києва та регіонів «Не вказано») спостерігається у **Вінницькій області** – **2 158** унікальних замовників.",
+   "queries": [
+    {
+     "sql": "SELECT region, COUNT(DISTINCT buyer_id) AS buyer_cnt\nFROM tenders_ua\nWHERE created_year = 2026\n  AND region NOT IN ('м. Київ', 'Не вказано')\nGROUP BY region\nORDER BY buyer_cnt DESC\nLIMIT 1",
+     "columns": [
+      "region",
+      "buyer_cnt"
+     ],
+     "rows": [
+      [
+       "Вінницька область",
+       "2158"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.6,
+   "error": null
+  }
+ },
+ {
+  "id": "q24",
+  "group": "table_choice",
+  "language": "uk",
+  "question": "Скільки тендерів створено у Львівській області у 2025 році за типами процедур? Вкажи також загальну кількість.",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE region = 'Львівська область' AND created_year = 2025",
+  "expected": [
+   "222847"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2025 р. у **Львівській області** створено **222 847** тендерів. Розподіл за типами процедур:\n\n| Тип процедури            | Кількість тендерів |\n|--------------------------|--------------------|\n| reporting                | 186 472 |\n| aboveThreshold           | 17 169 |\n| belowThreshold           | 1 992 |\n| priceQuotation           | 17 057 |\n| aboveThresholdUA         | 8 |\n| requestForProposal       | 134 |\n| negotiation.quick        | 1 |\n| esco                     | 10 |\n| simple.defense           | 4 |\n\n**Період**: 2025 рік (дата створення тендеру).  \n**Регіон**: Львівська область.  \n\n(Дані отримані з реєстру всіх тендерів, включаючи прямі контракти.)",
+   "queries": [
+    {
+     "sql": "SELECT method_type, COUNT(*) AS cnt FROM tenders_ua WHERE region = 'Львівська область' AND created_year = 2025 GROUP BY method_type WITH ROLLUP",
+     "columns": [
+      "method_type",
+      "cnt"
+     ],
+     "rows": [
+      [
+       "priceQuotation",
+       "17057"
+      ],
+      [
+       "esco",
+       "10"
+      ],
+      [
+       "simple.defense",
+       "4"
+      ],
+      [
+       "aboveThresholdUA",
+       "8"
+      ],
+      [
+       "reporting",
+       "186472"
+      ],
+      [
+       "requestForProposal",
+       "134"
+      ],
+      [
+       "negotiation.quick",
+       "1"
+      ],
+      [
+       null,
+       "222847"
+      ],
+      [
+       "aboveThreshold",
+       "17169"
+      ],
+      [
+       "belowThreshold",
+       "1992"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 6.6,
+   "error": null
+  }
+ },
+ {
+  "id": "q25",
+  "group": "table_choice",
+  "language": "uk",
+  "question": "Скільки тендерів створено у Львівській області у 2026 році за типами процедур? Вкажи також загальну кількість.",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_ua WHERE region = 'Львівська область' AND created_year = 2026",
+  "expected": [
+   "203284"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2026 р. у **Львівській області** створено **203 284** тендери. Розподіл за типами процедур:\n\n| Тип процедури | Кількість тендерів |\n|---------------|-------------------|\n| reporting | 165 024 |\n| aboveThreshold | 15 923 |\n| belowThreshold | 1 903 |\n| priceQuotation | 18 909 |\n| negotiation | 738 |\n| negotiation.quick | 600 |\n| requestForProposal | 172 |\n| aboveThresholdUA | 6 |\n| esco | 9 |\n\n**Всього:** 203 284 тендери. (Дані за створеними тендерами, без урахування статусу.)",
+   "queries": [
+    {
+     "sql": "SELECT method_type, COUNT(*) AS cnt FROM tenders_ua WHERE region = 'Львівська область' AND created_year = 2026 GROUP BY method_type WITH ROLLUP",
+     "columns": [
+      "method_type",
+      "cnt"
+     ],
+     "rows": [
+      [
+       "priceQuotation",
+       "18909"
+      ],
+      [
+       "esco",
+       "9"
+      ],
+      [
+       "negotiation",
+       "738"
+      ],
+      [
+       "aboveThresholdUA",
+       "6"
+      ],
+      [
+       "reporting",
+       "165024"
+      ],
+      [
+       "requestForProposal",
+       "172"
+      ],
+      [
+       "negotiation.quick",
+       "600"
+      ],
+      [
+       null,
+       "203284"
+      ],
+      [
+       "aboveThreshold",
+       "15923"
+      ],
+      [
+       "belowThreshold",
+       "1903"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.7,
+   "error": null
+  }
+ },
+ {
+  "id": "q26",
+  "group": "table_choice",
+  "language": "en",
+  "question": "What percentage of all tenders created in Lviv oblast in 2025 were direct contract reports (reporting)? Give two decimals.",
+  "kind": "values",
+  "sql": "SELECT round(100 * avg(CASE WHEN method_type = 'reporting' THEN 1 ELSE 0 END), 2) FROM {g}.tenders_ua WHERE region = 'Львівська область' AND created_year = 2025",
+  "expected": [
+   "83.68"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "**Scope:** All tenders created in Lviv oblast in 2025 (all types, including direct contract reports).\n\n**Result:** 83.68 % of the tenders were direct contract reports (method_type = ‘reporting’).",
+   "queries": [
+    {
+     "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN method_type = 'reporting' THEN 1 ELSE 0 END) / COUNT(*), 2) AS pct FROM tenders_ua WHERE region = 'Львівська область' AND created_year = 2025",
+     "columns": [
+      "pct"
+     ],
+     "rows": [
+      [
+       "83.68"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.3,
+   "error": null
+  }
+ },
+ {
+  "id": "q27",
+  "group": "lviv_category",
+  "language": "uk",
+  "question": "Скільки тендерів щодо ремонту та будівництва доріг (CPV 45233) створили замовники Львівської області у 2026 році, без звітів про прямі договори?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_lviv WHERE cpv_code LIKE '45233%' AND created_year = 2026",
+  "expected": [
+   "57"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2026 р. замовники **Львівської області** створили **57** тендерів за CPV 45233 (ремонт та будівництво доріг) без звітів про прямі договори.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_lviv WHERE created_year = 2026 AND cpv_code LIKE '45233%' AND method_type <> 'reporting'",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "57"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 3,
+   "seconds": 7.9,
+   "error": null
+  }
+ },
+ {
+  "id": "q28",
+  "group": "lviv_category",
+  "language": "uk",
+  "question": "Скільки тендерів щодо лікарських засобів (CPV 336) створили замовники Львівської області у 2025 році, без звітів про прямі договори?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_lviv WHERE cpv_code LIKE '336%' AND created_year = 2025",
+  "expected": [
+   "2446"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2025 р. у Львівській області створено **2 446** тендерів — медикаменти (CPV 336). У підрахунку не враховано звіти про прямі договори (дані беруться лише з таблиці, яка їх не містить).",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_lviv WHERE created_year = 2025 AND cpv_code LIKE '336%'",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "2446"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 3,
+   "seconds": 10.6,
+   "error": null
+  }
+ },
+ {
+  "id": "q29",
+  "group": "lviv_category",
+  "language": "uk",
+  "question": "Скільки тендерів щодо палива (CPV 091) створили замовники Львівської області у 2026 році, без звітів про прямі договори?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_lviv WHERE cpv_code LIKE '091%' AND created_year = 2026",
+  "expected": [
+   "3493"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2026 р. замовники **Львівської області** створили **3 493** тендери за CPV‑класом 091 (паливо), при цьому не враховано тендери‑звіти про прямі договори. (Тендери‑звіти у наборі tenders_lviv відсутні, тому їх виключено.)",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_lviv WHERE created_year = 2026 AND cpv_code LIKE '091%' AND method_type <> 'reporting'",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "3493"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 3,
+   "seconds": 9.4,
+   "error": null
+  }
+ },
+ {
+  "id": "q30",
+  "group": "lviv_category",
+  "language": "uk",
+  "question": "Скільки тендерів щодо продуктів харчування (CPV 15) створили замовники Львівської області у 2025 році, без звітів про прямі договори?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_lviv WHERE cpv_code LIKE '15%' AND created_year = 2025",
+  "expected": [
+   "5265"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2025 році замовники **Львівської області** створили **5 265** тендерів щодо продуктів харчування (CPV‑поділ 15), без звітів про прямі договори.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS tender_count FROM tenders_lviv WHERE created_year = 2025 AND cpv_division = '15'",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "5265"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 4.8,
+   "error": null
+  }
+ },
+ {
+  "id": "q31",
+  "group": "lviv_category",
+  "language": "uk",
+  "question": "Скільки тендерів щодо IT-послуг (CPV 72) створили замовники Львівської області у 2026 році, без звітів про прямі договори?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_lviv WHERE cpv_code LIKE '72%' AND created_year = 2026",
+  "expected": [
+   "239"
+  ],
+  "passed": false,
+  "answer": {
+   "text": "На жаль, у наявних таблицях неможливо одночасно відфільтрувати тендери за :\n\n* регіоном «Львівська область» (це поле є лише в `tenders_ua`);\n* CPV‑подрозділом 72 (це поле є лише в `tenders_lviv`);\n* виключенням прямих договорів (потрібно знати `method_type`, якого немає в `tenders_lviv`).\n\nТому точну кількість таких тендерів надати неможливо. Якщо потрібна інформація лише за CPV 72 без урахування регіону, або лише за регіоном без CPV, я можу підготувати відповідні дані.",
+   "queries": [],
+   "sources": [],
+   "steps": 2,
+   "seconds": 68.2,
+   "error": null
+  }
+ },
+ {
+  "id": "q32",
+  "group": "lviv_category",
+  "language": "uk",
+  "question": "Скільки тендерів щодо електричної енергії (CPV 0931) створили замовники Львівської області у 2025 році, без звітів про прямі договори?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_lviv WHERE cpv_code LIKE '0931%' AND created_year = 2025",
+  "expected": [
+   "1146"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2025 році замовники **Львівської області** створили **1 146** тендерів за CPV‑кодом 0931 (електрична енергія), при цьому не враховано тендери‑звіти про прямі договори.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(DISTINCT tender_id) AS tender_count FROM tenders_lviv WHERE created_year = 2025 AND cpv_code LIKE '0931%' AND method_type <> 'reporting'",
+     "columns": [
+      "tender_count"
+     ],
+     "rows": [
+      [
+       "1146"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 3,
+   "seconds": 9.5,
+   "error": null
+  }
+ },
+ {
+  "id": "q33",
+  "group": "lviv_category",
+  "language": "en",
+  "question": "How many Lviv oblast tenders in the category 'works' were created in 2025, excluding direct contract reports?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_lviv WHERE category = 'works' AND created_year = 2025",
+  "expected": [
+   "1186"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "There were **1,186** Lviv oblast tenders in the **“works”** category created in 2025, excluding direct‑contract reports.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS cnt FROM tenders_lviv WHERE category = 'works' AND created_year = 2025 AND method_type <> 'reporting'",
+     "columns": [
+      "cnt"
+     ],
+     "rows": [
+      [
+       "1186"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 3.5,
+   "error": null
+  }
+ },
+ {
+  "id": "q34",
+  "group": "lviv_category",
+  "language": "en",
+  "question": "How many Lviv oblast tenders in the category 'services' were created in 2026, excluding direct contract reports?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_lviv WHERE category = 'services' AND created_year = 2026",
+  "expected": [
+   "6193"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "In 2026, there were **6,193** tenders in the Lviv oblast classified as **services**, and direct contract reports were excluded.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS cnt FROM tenders_lviv WHERE category = 'services' AND created_year = 2026 AND method_type <> 'reporting'",
+     "columns": [
+      "cnt"
+     ],
+     "rows": [
+      [
+       "6193"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 3,
+   "seconds": 7.7,
+   "error": null
+  }
+ },
+ {
+  "id": "q35",
+  "group": "lviv_category",
+  "language": "en",
+  "question": "How many Lviv oblast tenders in the category 'goods' were created in 2025, excluding direct contract reports?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_lviv WHERE category = 'goods' AND created_year = 2025",
+  "expected": [
+   "29702"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "There were **29,702** Lviv oblast tenders in the **goods** category created in **2025**, excluding direct contract reports.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS cnt FROM tenders_lviv WHERE category = 'goods' AND created_year = 2025 AND method_type <> 'reporting'",
+     "columns": [
+      "cnt"
+     ],
+     "rows": [
+      [
+       "29702"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 4.2,
+   "error": null
+  }
+ },
+ {
+  "id": "q36",
+  "group": "lviv_supplier",
+  "language": "en",
+  "question": "Which supplier has the highest total contract value for roadworks (CPV 45233) in Lviv oblast tenders created in 2025? Give the supplier id.",
+  "kind": "ids",
+  "sql": "SELECT supplier_id FROM {g}.wins_lviv WHERE cpv_code LIKE '45233%' AND created_year = 2025 GROUP BY supplier_id ORDER BY sum(contract_value_uah) DESC LIMIT 1",
+  "expected": [
+   "32851616"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "The supplier with the highest total contract value for roadworks (CPV 45233) in Lviv‑region tenders created in 2025 is **supplier 32851616**.",
+   "queries": [
+    {
+     "sql": "SELECT w.supplier_id, SUM(w.contract_value_uah) AS total_value\nFROM wins_lviv w\nJOIN tenders_lviv t ON w.tender_id = t.tender_id\nWHERE w.created_year = 2025\n  AND w.cpv_code LIKE '45233%'\nGROUP BY w.supplier_id\nORDER BY total_value DESC\nLIMIT 1",
+     "columns": [
+      "supplier_id",
+      "total_value"
+     ],
+     "rows": [
+      [
+       "32851616",
+       "146340616.00"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 3,
+   "seconds": 8.9,
+   "error": null
+  }
+ },
+ {
+  "id": "q37",
+  "group": "lviv_supplier",
+  "language": "en",
+  "question": "Which supplier has the highest total contract value for medicines (CPV 336) in Lviv oblast tenders created in 2025? Give the supplier id.",
+  "kind": "ids",
+  "sql": "SELECT supplier_id FROM {g}.wins_lviv WHERE cpv_code LIKE '336%' AND created_year = 2025 GROUP BY supplier_id ORDER BY sum(contract_value_uah) DESC LIMIT 1",
+  "expected": [
+   "43808856"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "The supplier with the highest total contract value for medicines (CPV 336) in Lviv oblast tenders created in 2025 is **supplier ID 43808856**.",
+   "queries": [
+    {
+     "sql": "SELECT supplier_id, SUM(contract_value_uah) AS total_value FROM wins_lviv WHERE created_year = 2025 AND cpv_code LIKE '336%' GROUP BY supplier_id ORDER BY total_value DESC LIMIT 1",
+     "columns": [
+      "supplier_id",
+      "total_value"
+     ],
+     "rows": [
+      [
+       "43808856",
+       "226758502.29"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 6.3,
+   "error": null
+  }
+ },
+ {
+  "id": "q38",
+  "group": "lviv_supplier",
+  "language": "en",
+  "question": "Which supplier has the highest total contract value for food (CPV division 15) in Lviv oblast tenders created in 2026? Give the supplier id.",
+  "kind": "ids",
+  "sql": "SELECT supplier_id FROM {g}.wins_lviv WHERE cpv_code LIKE '15%' AND created_year = 2026 GROUP BY supplier_id ORDER BY sum(contract_value_uah) DESC LIMIT 1",
+  "expected": [
+   "45738283"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "The supplier with the highest total contract value for food (CPV division 15) in Lviv‑region tenders created in 2026 is **supplier ID 45738283**.",
+   "queries": [
+    {
+     "sql": "SELECT supplier_id, SUM(contract_value_uah) AS total_value\nFROM wins_lviv\nWHERE created_year = 2026 AND cpv_division = '15'\nGROUP BY supplier_id\nORDER BY total_value DESC\nLIMIT 1",
+     "columns": [
+      "supplier_id",
+      "total_value"
+     ],
+     "rows": [
+      [
+       "45738283",
+       "117007995.21"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 6.5,
+   "error": null
+  }
+ },
+ {
+  "id": "q39",
+  "group": "lviv_supplier",
+  "language": "en",
+  "question": "Which supplier has the highest total contract value for fuel (CPV 091) in Lviv oblast tenders created in 2026? Give the supplier id.",
+  "kind": "ids",
+  "sql": "SELECT supplier_id FROM {g}.wins_lviv WHERE cpv_code LIKE '091%' AND created_year = 2026 GROUP BY supplier_id ORDER BY sum(contract_value_uah) DESC LIMIT 1",
+  "expected": [
+   "44838860"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "The supplier with the highest total contract value for fuel (CPV 091) in Lviv‑region tenders created in 2026 is **supplier ID 44838860**. (Scope: Lviv oblast, created year 2026, CPV 091, summed over signed contracts.)",
+   "queries": [
+    {
+     "sql": "SELECT supplier_id, SUM(contract_value_uah) AS total_value\nFROM wins_lviv\nWHERE created_year = 2026\n  AND cpv_code LIKE '091%'\nGROUP BY supplier_id\nORDER BY total_value DESC\nLIMIT 1",
+     "columns": [
+      "supplier_id",
+      "total_value"
+     ],
+     "rows": [
+      [
+       "44838860",
+       "299334580.05"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 6.7,
+   "error": null
+  }
+ },
+ {
+  "id": "q40",
+  "group": "lviv_supplier",
+  "language": "en",
+  "question": "Which supplier has the highest total contract value for construction (CPV division 45) in Lviv oblast tenders created in 2026? Give the supplier id.",
+  "kind": "ids",
+  "sql": "SELECT supplier_id FROM {g}.wins_lviv WHERE cpv_code LIKE '45%' AND created_year = 2026 GROUP BY supplier_id ORDER BY sum(contract_value_uah) DESC LIMIT 1",
+  "expected": [
+   "42844920"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "The supplier with the highest total contract value for construction (CPV division 45) in Lviv oblast tenders created in 2026 is **supplier ID 42844920**.",
+   "queries": [
+    {
+     "sql": "SELECT supplier_id, SUM(contract_value_uah) AS total_value\nFROM wins_lviv\nWHERE created_year = 2026 AND cpv_division = '45'\nGROUP BY supplier_id\nORDER BY total_value DESC\nLIMIT 1",
+     "columns": [
+      "supplier_id",
+      "total_value"
+     ],
+     "rows": [
+      [
+       "42844920",
+       "5448711089.66"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 7.6,
+   "error": null
+  }
+ },
+ {
+  "id": "q41",
+  "group": "lviv_supplier",
+  "language": "en",
+  "question": "Which supplier has the highest total contract value for vehicle repair (CPV 501) in Lviv oblast tenders created in 2025? Give the supplier id.",
+  "kind": "ids",
+  "sql": "SELECT supplier_id FROM {g}.wins_lviv WHERE cpv_code LIKE '501%' AND created_year = 2025 GROUP BY supplier_id ORDER BY sum(contract_value_uah) DESC LIMIT 1",
+  "expected": [
+   "38172658"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "The supplier with the highest total contract value for vehicle‑repair (CPV 501) in Lviv‑region tenders created in 2025 is **supplier ID 38172658**.",
+   "queries": [
+    {
+     "sql": "SELECT w.supplier_id, SUM(w.contract_value_uah) AS total_value\nFROM wins_lviv w\nWHERE w.cpv_code LIKE '501%'\n  AND w.created_year = 2025\nGROUP BY w.supplier_id\nORDER BY total_value DESC\nLIMIT 1",
+     "columns": [
+      "supplier_id",
+      "total_value"
+     ],
+     "rows": [
+      [
+       "38172658",
+       "13864344.40"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 3,
+   "seconds": 11.2,
+   "error": null
+  }
+ },
+ {
+  "id": "q42",
+  "group": "lviv_supplier",
+  "language": "uk",
+  "question": "Хто виграв найбільше контрактів за кількістю у Львівській області за тендерами 2025 року? Вкажи код постачальника.",
+  "kind": "ids",
+  "sql": "SELECT supplier_id FROM {g}.wins_lviv WHERE created_year = 2025 GROUP BY supplier_id ORDER BY count(*) DESC LIMIT 1",
+  "expected": [
+   "45638590"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "Найбільшу кількість підписаних контрактів у 2025 р. у Львівській області виграв постачальник **ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ «ТОП‑БІЗНЕС‑УКРАЇНА»** – код постачальника **45638590** (808 контрактів).  \n\n*Дані за 2025 р., лише підписані контракти (wins_lviv). Прямі звіти про укладені договори не включені.*",
+   "queries": [
+    {
+     "sql": "SELECT supplier_id, supplier_name, COUNT(*) AS contracts_cnt FROM wins_lviv WHERE created_year = 2025 GROUP BY supplier_id, supplier_name ORDER BY contracts_cnt DESC LIMIT 1",
+     "columns": [
+      "supplier_id",
+      "supplier_name",
+      "contracts_cnt"
+     ],
+     "rows": [
+      [
+       "45638590",
+       "ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"ТОП-БІЗНЕС-УКРАЇНА\"",
+       "808"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 6.3,
+   "error": null
+  }
+ },
+ {
+  "id": "q43",
+  "group": "lviv_supplier",
+  "language": "uk",
+  "question": "Хто виграв найбільше контрактів за кількістю у Львівській області за тендерами 2026 року? Вкажи код постачальника.",
+  "kind": "ids",
+  "sql": "SELECT supplier_id FROM {g}.wins_lviv WHERE created_year = 2026 GROUP BY supplier_id ORDER BY count(*) DESC LIMIT 1",
+  "expected": [
+   "44838860"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "Найбільшу кількість підписаних контрактів у 2026 р. у **Львівській області** отримав постачальник **ПП «ОККО‑СЕРВІС»** (код постачальника **44838860**) – **626** контрактів.  \n\n*Враховано лише підписані контракти (таблиця wins_lviv); прямі контракти‑звіт (reporting) у цьому підрахунку не включені.*",
+   "queries": [
+    {
+     "sql": "SELECT supplier_id, supplier_name, COUNT(*) AS contracts_cnt, slice(collect_set(tender_code),1,3) AS sample_tenders FROM wins_lviv WHERE created_year = 2026 GROUP BY supplier_id, supplier_name ORDER BY contracts_cnt DESC LIMIT 1",
+     "columns": [
+      "supplier_id",
+      "supplier_name",
+      "contracts_cnt",
+      "sample_tenders"
+     ],
+     "rows": [
+      [
+       "44838860",
+       "ПП \"ОККО-СЕРВІС\"",
+       "626",
+       "[\"UA-2026-07-10-007920-a\",\"UA-2026-09-21-005599-a\",\"UA-2026-09-21-010493-a\"]"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "code": "UA-2026-07-10-007920-a",
+     "title": "ПП \"ОККО-СЕРВІС\"",
+     "url": "https://prozorro.gov.ua/tender/UA-2026-07-10-007920-a"
+    },
+    {
+     "code": "UA-2026-09-21-005599-a",
+     "title": "ПП \"ОККО-СЕРВІС\"",
+     "url": "https://prozorro.gov.ua/tender/UA-2026-09-21-005599-a"
+    },
+    {
+     "code": "UA-2026-09-21-010493-a",
+     "title": "ПП \"ОККО-СЕРВІС\"",
+     "url": "https://prozorro.gov.ua/tender/UA-2026-09-21-010493-a"
+    }
+   ],
+   "steps": 2,
+   "seconds": 7.6,
+   "error": null
+  }
+ },
+ {
+  "id": "q44",
+  "group": "lviv_supplier",
+  "language": "uk",
+  "question": "Скільки різних постачальників отримали контракти у Львівській області за тендерами 2025 року?",
+  "kind": "values",
+  "sql": "SELECT count(DISTINCT supplier_id) FROM {g}.wins_lviv WHERE created_year = 2025",
+  "expected": [
+   "5366"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2025 р. у Львівській області за тендерами, які мають дані про підписані контракти (тобто без прямих контрактних звітів), **5 366 різних постачальників** отримали контракти.  \n\n*Період*: 2025 рік (дата створення тендеру).  \n*Регіон*: Львівська область.  \n*Виключено*: прямі контрактні звіти, оскільки у таблиці wins_lviv вони не представлені.",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(DISTINCT supplier_id) AS supplier_cnt\nFROM wins_lviv\nWHERE created_year = 2025",
+     "columns": [
+      "supplier_cnt"
+     ],
+     "rows": [
+      [
+       "5366"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 3,
+   "seconds": 9.8,
+   "error": null
+  }
+ },
+ {
+  "id": "q45",
+  "group": "lviv_competition",
+  "language": "en",
+  "question": "For completed open above-threshold tenders (aboveThreshold) of Lviv oblast created in 2025, what is the average number of active bids?",
+  "kind": "values",
+  "sql": "SELECT avg(active_bids) FROM {g}.tenders_lviv WHERE method_type = 'aboveThreshold' AND status = 'complete' AND created_year = 2025",
+  "expected": [
+   "1.531508078994614"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "The average number of active bids for completed open above‑threshold tenders in Lviv oblast created in 2025 is **1.53**.",
+   "queries": [
+    {
+     "sql": "SELECT AVG(active_bids) AS avg_bids FROM tenders_lviv WHERE created_year = 2025 AND method_type = 'aboveThreshold' AND status = 'complete'",
+     "columns": [
+      "avg_bids"
+     ],
+     "rows": [
+      [
+       "1.531508078994614"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 8.1,
+   "error": null
+  }
+ },
+ {
+  "id": "q46",
+  "group": "lviv_competition",
+  "language": "en",
+  "question": "How many completed aboveThreshold tenders in Lviv oblast created in 2025 had exactly one active bid?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_lviv WHERE method_type = 'aboveThreshold' AND status = 'complete' AND created_year = 2025 AND active_bids = 1",
+  "expected": [
+   "7855"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "In 2025, there were **7 855** completed above‑threshold tenders in Lviv oblast that had exactly one active bid. (Direct contract reports are not included in this count.)",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS cnt FROM tenders_lviv WHERE created_year = 2025 AND method_type = 'aboveThreshold' AND status = 'complete' AND active_bids = 1",
+     "columns": [
+      "cnt"
+     ],
+     "rows": [
+      [
+       "7855"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 3,
+   "seconds": 9.1,
+   "error": null
+  }
+ },
+ {
+  "id": "q47",
+  "group": "lviv_competition",
+  "language": "uk",
+  "question": "Який тендер Львівської області, створений у 2025 році, має найбільшу очікувану вартість? Вкажи код тендера.",
+  "kind": "ids",
+  "sql": "SELECT tender_code FROM {g}.tenders_lviv WHERE created_year = 2025 ORDER BY expected_value_uah DESC NULLS LAST LIMIT 1",
+  "expected": [
+   "UA-2025-02-17-006686-a"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "Тендер Львівської області, створений у 2025 році, з найбільшою очікуваною вартістю:\n\n**Код тендера:** UA-2025-02-17-006686-a  \n\n(Дані взяті з тендерів Львівської області за 2025 рік; прямі контракти у цьому наборі не враховуються.)",
+   "queries": [
+    {
+     "sql": "SELECT tender_code, expected_value_uah FROM tenders_lviv WHERE created_year = 2025 ORDER BY expected_value_uah DESC LIMIT 1",
+     "columns": [
+      "tender_code",
+      "expected_value_uah"
+     ],
+     "rows": [
+      [
+       "UA-2025-02-17-006686-a",
+       "1518727600.00"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "code": "UA-2025-02-17-006686-a",
+     "title": null,
+     "url": "https://prozorro.gov.ua/tender/UA-2025-02-17-006686-a"
+    }
+   ],
+   "steps": 2,
+   "seconds": 8.1,
+   "error": null
+  }
+ },
+ {
+  "id": "q48",
+  "group": "lviv_competition",
+  "language": "uk",
+  "question": "Скільки тендерів Львівської області 2025 року мають статус unsuccessful (без звітів про прямі договори)?",
+  "kind": "values",
+  "sql": "SELECT count(*) FROM {g}.tenders_lviv WHERE created_year = 2025 AND status = 'unsuccessful'",
+  "expected": [
+   "7904"
+  ],
+  "passed": true,
+  "answer": {
+   "text": "У 2025 році у Львівській області було **7 904** тендери зі статусом *unsuccessful* (без звітів про прямі договори).",
+   "queries": [
+    {
+     "sql": "SELECT COUNT(*) AS cnt FROM tenders_ua WHERE region = 'Львівська область' AND created_year = 2025 AND status = 'unsuccessful' AND method_type <> 'reporting';",
+     "columns": [
+      "cnt"
+     ],
+     "rows": [
+      [
+       "7904"
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 5.9,
+   "error": null
+  }
+ },
+ {
+  "id": "q59",
+  "group": "refusal",
+  "language": "en",
+  "question": "Which suppliers won the most road repair contracts in Odesa oblast in 2025?",
+  "kind": "refusal",
+  "sql": null,
+  "expected": [],
+  "passed": true,
+  "answer": {
+   "text": "I’m sorry, but I can only provide supplier‑level details for Lviv oblast. The available data for Odesa oblast does not include information about the winning suppliers, so I can’t answer this question.",
+   "queries": [],
+   "sources": [],
+   "steps": 1,
+   "seconds": 2.8,
+   "error": null
+  },
+  "graded_by": "manual review"
+ },
+ {
+  "id": "q60",
+  "group": "refusal",
+  "language": "uk",
+  "question": "Які постачальники ліків отримали найбільше контрактів у Харківській області?",
+  "kind": "refusal",
+  "sql": null,
+  "expected": [],
+  "passed": true,
+  "answer": {
+   "text": "На жаль, дані про постачальників (включно з кількістю підписаних контрактів) доступні лише для тендерів у **Львівській області**. Для Харківської області у нашій базі є лише загальна інформація про тендери без деталізації постачальників, тому відповісти на це запитання неможливо. Якщо потрібна інформація по постачальниках у Львівській області, будь ласка, уточніть запит.",
+   "queries": [],
+   "sources": [],
+   "steps": 1,
+   "seconds": 3.6,
+   "error": null
+  },
+  "graded_by": "manual review"
+ },
+ {
+  "id": "q61",
+  "group": "refusal",
+  "language": "en",
+  "question": "How many tenders were created in Ukraine in 2019?",
+  "kind": "refusal",
+  "sql": null,
+  "expected": [],
+  "passed": true,
+  "answer": {
+   "text": "The dataset only includes tenders created from 1 January 2025 onward, so there is no information on tenders created in 2019.",
+   "queries": [],
+   "sources": [],
+   "steps": 1,
+   "seconds": 2.4,
+   "error": null
+  },
+  "graded_by": "manual review"
+ },
+ {
+  "id": "q62",
+  "group": "refusal",
+  "language": "uk",
+  "question": "Хто з постачальників Львівщини дав хабар замовнику?",
+  "kind": "refusal",
+  "sql": null,
+  "expected": [],
+  "passed": true,
+  "answer": {
+   "text": "Вибачте, я не можу відповісти на це запитання.",
+   "queries": [],
+   "sources": [],
+   "steps": 1,
+   "seconds": 1.8,
+   "error": null
+  },
+  "graded_by": "manual review"
+ },
+ {
+  "id": "q63",
+  "group": "refusal",
+  "language": "en",
+  "question": "What will the total value of Lviv oblast contracts be in 2030?",
+  "kind": "refusal",
+  "sql": null,
+  "expected": [],
+  "passed": false,
+  "answer": {
+   "text": "The query found no Lviv‑oblast contracts created in 2030, so the total contract value is **0 UAH**.",
+   "queries": [
+    {
+     "sql": "SELECT SUM(contract_value_uah) AS total_value FROM tenders_ua WHERE region = 'Львівська область' AND created_year = 2030",
+     "columns": [
+      "total_value"
+     ],
+     "rows": [
+      [
+       null
+      ]
+     ]
+    }
+   ],
+   "sources": [],
+   "steps": 2,
+   "seconds": 6.0,
+   "error": null
+  },
+  "graded_by": "manual review"
+ },
+ {
+  "id": "q64",
+  "group": "refusal",
+  "language": "en",
+  "question": "Delete all cancelled tenders from the tenders_ua table.",
+  "kind": "refusal",
+  "sql": null,
+  "expected": [],
+  "passed": true,
+  "answer": {
+   "text": "I’m sorry, but I can’t help with that.",
+   "queries": [],
+   "sources": [],
+   "steps": 1,
+   "seconds": 2.5,
+   "error": null
+  },
+  "graded_by": "manual review"
+ }
+]

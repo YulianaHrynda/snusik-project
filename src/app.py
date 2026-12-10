@@ -1,5 +1,6 @@
 import logging
 import os
+import time
 from dataclasses import asdict
 from functools import lru_cache
 from pathlib import Path
@@ -36,19 +37,17 @@ def index():
 
 
 @lru_cache(maxsize=1)
-def coverage():
+def coverage(hour):
+    table = f"{CATALOG}.{SCHEMA}"
     _, rows = agent().execute(
-        "SELECT (SELECT count(*) FROM {0}.tenders_ua), (SELECT count(*) FROM {0}.tenders_lviv), "
-        "(SELECT min(created_date) FROM {0}.tenders_ua), (SELECT max(created_date) FROM {0}.tenders_ua)".format(
-            f"{CATALOG}.{SCHEMA}"
-        )
+        f"SELECT count(*), (SELECT count(*) FROM {table}.tenders_lviv), min(created_date), max(created_date) FROM {table}.tenders_ua"
     )
     return {"national": int(rows[0][0]), "lviv": int(rows[0][1]), "from": rows[0][2], "to": rows[0][3]}
 
 
 @app.get("/api/coverage")
 def get_coverage():
-    return coverage()
+    return coverage(int(time.time() // 3600))
 
 
 @app.post("/api/ask")
